@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plate Check</title>
+<script>try{var t=JSON.parse(localStorage.getItem("rn.theme")||'"dark"');document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{--halo:rgba(255,248,236,1);--photo:url(hero.jpg);--ov:250,243,232;--page:#F5EDE0;--sf:#FFFAF2;--raise:#FFFFFF;--line:#E7D8C4;--ib:#9A8670;--t1:#2B1B12;--t2:#6A5444;--pr:#F08D33;--cta:#F5C34D;--acc:#A8460F;--ac:#C2620C;--fc:#9A4F0A;--wn:#B45309;--herb:#3F7D4E;--tom:#C8481A;--tt:#8B5FC5;--shadow:0 1px 2px rgba(60,35,15,.06),0 12px 32px -12px rgba(60,35,15,.18);--bg:var(--page);--wash:radial-gradient(52rem 38rem at -6% -4%,rgba(232,110,46,.30),transparent 62%),radial-gradient(46rem 34rem at 104% 6%,rgba(245,200,70,.42),transparent 62%),radial-gradient(48rem 40rem at 96% 68%,rgba(220,70,50,.20),transparent 62%),radial-gradient(52rem 42rem at 0% 88%,rgba(98,160,60,.28),transparent 62%),radial-gradient(40rem 32rem at 52% 42%,rgba(150,100,200,.10),transparent 62%),linear-gradient(160deg,#FBF1E2,#F6EEDC 45%,#F1F2DF)}
+:root[data-theme=dark]{--gt:16%;--halo:rgba(8,14,28,.9);--stp:7%;--ov:13,22,40;--page:#0D1628;--sf:#132038;--raise:#1A2A47;--line:#2B3D60;--ib:#7286AD;--t1:#F4EFE6;--t2:#BAC6DB;--acc:#F5A35A;--ac:#F08D33;--fc:#F5A35A;--wn:#F0B429;--herb:#7CC08D;--tom:#F07A4A;--tt:#B79BE6;--shadow:0 1px 2px rgba(0,0,0,.3),0 16px 36px -14px rgba(0,0,0,.6);--wash:radial-gradient(52rem 38rem at -6% -4%,rgba(232,110,46,.28),transparent 62%),radial-gradient(46rem 34rem at 104% 6%,rgba(245,195,77,.20),transparent 62%),radial-gradient(48rem 40rem at 96% 68%,rgba(225,70,55,.22),transparent 62%),radial-gradient(52rem 42rem at 0% 88%,rgba(90,175,95,.24),transparent 62%),radial-gradient(40rem 32rem at 52% 42%,rgba(150,110,235,.16),transparent 62%),linear-gradient(160deg,#0D1628,#0F1A2E 45%,#0C1A26)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gt:16%;--halo:rgba(8,14,28,.9);--stp:7%;--ov:13,22,40;--page:#0D1628;--sf:#132038;--raise:#1A2A47;--line:#2B3D60;--ib:#7286AD;--t1:#F4EFE6;--t2:#BAC6DB;--acc:#F5A35A;--ac:#F08D33;--fc:#F5A35A;--wn:#F0B429;--herb:#7CC08D;--tom:#F07A4A;--tt:#B79BE6;--shadow:0 1px 2px rgba(0,0,0,.3),0 16px 36px -14px rgba(0,0,0,.6);--wash:radial-gradient(52rem 38rem at -6% -4%,rgba(232,110,46,.28),transparent 62%),radial-gradient(46rem 34rem at 104% 6%,rgba(245,195,77,.20),transparent 62%),radial-gradient(48rem 40rem at 96% 68%,rgba(225,70,55,.22),transparent 62%),radial-gradient(52rem 42rem at 0% 88%,rgba(90,175,95,.24),transparent 62%),radial-gradient(40rem 32rem at 52% 42%,rgba(150,110,235,.16),transparent 62%),linear-gradient(160deg,#0D1628,#0F1A2E 45%,#0C1A26)}}
+*{box-sizing:border-box}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px);background:var(--page)}
+.ic{flex:none}
+body{margin:0;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;background:transparent;color:var(--t1);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--wash);pointer-events:none}
+#app{max-width:1200px;margin:0 auto;padding:0 16px 48px}
+h1,h2,.tag,.kcal{font-family:'Comfortaa','Figtree',system-ui,sans-serif}
+h1{font-size:clamp(40px,7vw,72px);font-weight:700;margin:12px 0 0;line-height:1;letter-spacing:-.02em}
+h2{font-size:22px;font-weight:700;margin:0 0 4px;line-height:1.25;letter-spacing:-.01em}
+p{margin:0}
+.sub,.note,.hint{color:var(--t2);font-size:14px}
+.note strong{color:var(--t1)}
+#savedcard li.row{padding-left:0}
+#savedcard li.row::before{display:none}
+.vh{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:24px;padding:24px;margin-top:18px}
+.card.raised{background:var(--raise);box-shadow:var(--shadow);border-color:transparent}
+.card.slim{padding:14px 20px;border-radius:18px;background:color-mix(in srgb,var(--sf) 72%,transparent);border-style:dashed}
+.card.slim h2{font-size:15px;display:inline;margin-right:8px}
+.card.slim p{display:inline}
+.tarow{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:4px 12px;margin-top:6px}
+.tarow .hint{flex:1 1 220px;padding-top:2px}
+.tarow .btn[hidden]{display:none}
+#recipe::placeholder{color:var(--t2);opacity:1}
+.uprow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:10px}
+.upbtn{background:color-mix(in srgb,var(--pr) 10%,var(--raise));border-width:2px}
+.tbtns{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+#recipe.drop{border-color:var(--fc);box-shadow:0 0 0 4px color-mix(in srgb,var(--pr) 28%,transparent)}
+.ferr{color:var(--tom);font-weight:600}
+.tarow .btn{margin-right:0}
+#clearbtn{border:1.5px solid var(--ib);background:color-mix(in srgb,var(--t1) 5%,var(--raise));color:var(--t1) !important;padding:8px 16px;font-weight:600}
+#clearbtn:hover{border-color:var(--ac);background:color-mix(in srgb,var(--pr) 12%,var(--raise))}
+.estnote{display:block;font-size:12.5px;margin-top:4px}
+input,textarea,button{font-family:inherit;font-size:15px;color:var(--t1)}
+textarea,input[type=text]{width:100%;background:var(--raise);border:1.5px solid var(--ib);border-radius:14px;padding:12px 14px;min-height:44px;transition:border-color .15s,box-shadow .15s}
+#recipe{line-height:28px;padding:10px 16px;background-color:var(--raise);background-image:linear-gradient(transparent 27px,color-mix(in srgb,var(--line) 70%,transparent) 27px);background-size:100% 28px;background-position:0 10px;background-attachment:local;resize:vertical;font-size:15px}
+input[type=file]{width:100%;min-height:44px;padding:8px;border:1.5px solid var(--ib);border-radius:14px;background:var(--raise)}
+textarea:focus,input[type=text]:focus{border-color:var(--fc);outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--pr) 22%,transparent)}
+:focus-visible{outline:2px solid var(--fc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:9999px;border:1.5px solid var(--ac);background:transparent;color:var(--acc);cursor:pointer;font-weight:600;transition:background .15s,transform .15s}
+.btn:hover:not(:disabled){background:color-mix(in srgb,var(--pr) 12%,transparent)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-p{background:linear-gradient(135deg,var(--pr),var(--cta));border-color:transparent;color:#2B1B12 !important;box-shadow:0 8px 20px -8px color-mix(in srgb,var(--pr) 70%,transparent);padding:8px 22px}
+.btn-p:hover:not(:disabled){background:linear-gradient(135deg,#F5A35A,#F8D06A)}
+.btn-g{border-color:transparent;color:var(--t2) !important;padding:8px 12px}
+.btn-g:hover:not(:disabled){background:color-mix(in srgb,var(--t1) 7%,transparent)}
+.btn-opt{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;margin-top:8px;border-radius:14px;border-color:var(--line);background:var(--raise);color:var(--t1)}
+.btn-opt:hover:not(:disabled){border-color:var(--ac)}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:9999px;font-size:12.5px;font-weight:600;border:1px solid var(--line);color:var(--t1);background:var(--raise);line-height:1.6;white-space:nowrap}
+.chip.w{background:color-mix(in srgb,var(--cta) 30%,var(--raise));border-color:color-mix(in srgb,var(--wn) 45%,transparent)}
+.chip.ok{background:color-mix(in srgb,var(--herb) 16%,var(--raise));border-color:color-mix(in srgb,var(--herb) 45%,transparent)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--tt);display:inline-block}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.seg label{display:inline-flex;align-items:center;justify-content:center;min-width:44px;gap:6px;min-height:44px;padding:0 16px;border:1.5px solid var(--ib);border-radius:9999px;cursor:pointer;font-size:14.5px;font-weight:500;background:var(--raise);transition:background .15s,border-color .15s}
+.seg label:hover{border-color:var(--ac)}
+.seg label:has(input:checked){border-color:var(--t1);background:var(--t1);color:var(--page);font-weight:600}
+.seg label .ic{display:none;width:16px;height:16px}
+.seg label:has(input:checked) .ic{display:inline-block}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label:has(input:focus-visible){outline:2px solid var(--fc);outline-offset:3px}
+fieldset{border:0;padding:0;margin:20px 0 0}
+legend{font-size:14px;font-weight:600;padding:0}
+label.l{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+th,td{padding:4px 0;border-top:1px solid var(--line);text-align:right;font-weight:400}
+thead th{border-top:0;color:var(--t2);font-size:13px;font-weight:600;padding-bottom:6px}
+th:first-child,td:first-child{text-align:left}
+tbody th{font-weight:500}
+td.ps{font-weight:700}
+.tipb{background:transparent;border:0;min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;cursor:pointer;color:var(--t2);padding:0;border-radius:9999px}
+.tipb .ic{width:18px;height:18px}
+.tipb:hover{color:var(--acc)}
+.tipt{color:var(--t2);font-size:13.5px;padding:0 0 10px;border-top:0;text-align:left}
+ul{list-style:none;margin:12px 0 0;padding:0}
+li.row{position:relative;padding:16px 0 14px 22px;border-top:1px solid var(--line)}
+li.row:first-child{border-top:0}
+li.row::before{content:"";position:absolute;left:2px;top:23px;width:10px;height:10px;border-radius:50%;background:var(--line)}
+li.s-counted::before{background:var(--herb)}
+li.s-est::before{background:var(--cta);box-shadow:0 0 0 2px var(--wn)}
+li.s-choose::before,li.s-unmatched::before,li.s-needsWeight::before{background:var(--tom)}
+li.s-skipped{opacity:.75}
+li.s-skipped::before{background:transparent;box-shadow:inset 0 0 0 2px var(--ib)}
+li.row>p:first-child{font-weight:600}
+.typcall{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:14px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--cta) 16%,var(--raise));border:1.5px solid color-mix(in srgb,var(--cta) 55%,var(--line))}
+.typcall p{flex:1 1 260px;font-size:14.5px}
+.stag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);color:var(--t2);font-size:12.5px;font-weight:600}
+.gpill{display:inline-block;margin-left:4px;padding:0 8px;border-radius:9999px;background:color-mix(in srgb,var(--t1) 7%,transparent);color:var(--t1);font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.warn{display:flex;gap:8px;margin-top:8px;font-size:14px;align-items:flex-start}
+.warn .ic{color:var(--wn);margin-top:1px}
+.acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;align-items:center}
+li.row .acts{margin-left:0;gap:8px}
+li.row .acts .btn-g,li.row>.btn-g{border:1.5px solid var(--ib);background:color-mix(in srgb,var(--t1) 5%,var(--raise));color:var(--t1) !important;padding:8px 16px;font-weight:600}
+li.row .acts .btn-g:hover:not(:disabled),li.row>.btn-g:hover:not(:disabled){border-color:var(--ac);background:color-mix(in srgb,var(--pr) 12%,var(--raise))}
+li.row>.btn-g{margin-top:8px}
+li.row .acts .btn-g:active:not(:disabled){transform:translateY(1px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.grid>div{display:flex;flex-direction:column;justify-content:flex-end}
+.err{font-size:13.5px;margin-top:6px;color:var(--tom);font-weight:600}
+.err:empty{display:none}
+.goal{background:linear-gradient(160deg,color-mix(in srgb,var(--cta) var(--gt,26%),var(--sf)),var(--sf) 70%)}
+.swap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:12px;padding:12px 12px 12px 16px;border-radius:16px;background:var(--raise);border:1px solid var(--line);font-size:14.5px}
+#welcome:not(:empty)+.card{margin-top:10px}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--raise);border:1px solid var(--line);border-radius:18px;padding:6px 6px 6px 18px;margin-top:18px;font-size:14px;box-shadow:var(--shadow)}
+.hero{position:relative;isolation:isolate;margin-top:16px;border-radius:32px;overflow:hidden;min-height:320px;display:flex;align-items:flex-end;box-shadow:var(--shadow);background:var(--sf) var(--photo) 62% 30%/cover no-repeat}
+.hero::before{content:none}
+.hero h1,.hero .tag,.hero .sub{text-shadow:0 0 1px var(--halo),0 0 2px var(--halo),0 0 4px var(--halo),0 0 8px var(--halo),0 0 14px var(--halo),0 0 24px var(--halo)}
+.hero-text{padding:175px 22px 44px}
+.hero .chip{background:color-mix(in srgb,var(--raise) 85%,transparent)}
+.tag{font-size:clamp(18px,2.4vw,24px);font-weight:700;margin-top:10px;line-height:1.3}
+.hero .sub{margin-top:10px;max-width:46ch;color:var(--t1);font-size:15.5px}
+.heronav{position:absolute;top:12px;left:12px;right:12px;z-index:2;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px}
+.navbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:9999px;border:1px solid var(--line);background:color-mix(in srgb,var(--raise) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--t1);font-weight:600;font-size:14.5px;text-decoration:none;box-shadow:var(--shadow);transition:background .15s,transform .15s}
+.navbtn:hover{background:color-mix(in srgb,var(--pr) 18%,var(--raise))}
+.navbtn:active{transform:translateY(1px)}
+.navcta{background:linear-gradient(135deg,var(--pr),var(--cta));border-color:transparent;color:#2B1B12}
+.navcta:hover{background:linear-gradient(135deg,#F5A35A,#F8D06A)}
+.navnote{position:absolute;top:66px;right:12px;z-index:2;max-width:min(360px,calc(100% - 24px));margin:0;padding:10px 14px;border-radius:14px;background:var(--raise);border:1px solid var(--line);box-shadow:var(--shadow);font-size:14px;color:var(--t1)}
+.navnote[hidden]{display:none}
+.savelogin{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:10px 0 4px}
+.savelogin .btn{text-decoration:none}
+.savelogin .note:empty{display:none}
+@media (max-width:479px){.heronav{gap:6px}.navbtn{padding:8px 12px;font-size:14px}.navbtn .ic{display:none}.navnote{top:64px}}
+.themebtn{position:relative;flex:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--raise) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--t1);cursor:pointer;box-shadow:var(--shadow);transition:transform .15s}
+.themebtn:hover{transform:rotate(-12deg)}
+dialog#intro{padding:0;border:0;border-radius:28px;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--raise);color:var(--t1);box-shadow:0 30px 80px -20px rgba(0,0,0,.45)}
+dialog#intro::backdrop{background:rgba(20,14,10,.48);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog#intro[open]{animation:introIn .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes introIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.intro-photo{position:relative;height:clamp(140px,26vw,190px);background:var(--photo) 60% 40%/cover no-repeat}
+.intro-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,var(--raise))}
+.intro-x{position:absolute;top:12px;right:12px;z-index:3}
+.intro-body{padding:4px clamp(20px,5vw,40px) clamp(22px,4vw,34px)}
+.intro-body h2{font-size:clamp(26px,4.6vw,38px);line-height:1.12;margin:14px 0 14px;letter-spacing:-.02em}
+#introbody p{font-size:16px;color:var(--t1);max-width:60ch}
+#introbody p+p{margin-top:10px}
+.steps{list-style:none;counter-reset:s;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.steps li{counter-increment:s;position:relative;padding:12px 14px 12px 50px;border-radius:16px;background:color-mix(in srgb,var(--cta) var(--stp,18%),var(--raise));border:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--t1);color:var(--raise);font-weight:700;font-size:13px}
+.steps b{display:block;font-size:14.5px}
+.steps span{display:block;font-size:13px;color:var(--t2);line-height:1.4;margin-top:2px}
+@media (max-width:520px){.steps{grid-template-columns:1fr;gap:8px}.steps li{padding:10px 12px 10px 48px}.steps li::before{top:10px}.steps span{display:inline;margin-left:6px}.steps b{display:inline}}
+.intro-open{margin-top:18px;background:var(--raise);box-shadow:var(--shadow)}
+.intro-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-top:24px}
+@media (max-width:520px){.intro-acts{position:sticky;bottom:0;margin:20px calc(-1*clamp(20px,5vw,40px)) calc(-1*clamp(22px,4vw,34px));padding:12px clamp(20px,5vw,40px) 16px;background:var(--raise);border-top:1px solid var(--line)}.intro-acts .btn-p{flex:1 1 100%}}
+.intro-acts .btn-p{min-height:48px;padding:10px 26px;font-size:16px}
+@media (min-width:768px){.hero{min-height:380px;align-items:center;background-position:70% 12%}.hero-text{padding:40px 36px;max-width:58%}}
+.plate{display:grid;grid-template-columns:1fr;gap:18px;align-items:center;margin-top:14px}
+.ring{position:relative;width:min(220px,62vw);aspect-ratio:1;margin:0 auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg);display:block}
+.ring circle{fill:none;stroke-width:16}
+.ring .seg-arc{transition:stroke-dasharray .6s cubic-bezier(.2,.7,.2,1),stroke-dashoffset .6s cubic-bezier(.2,.7,.2,1)}
+.ring .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.kcal{font-size:clamp(38px,6vw,48px);font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ring .center span{font-size:13px;color:var(--t2);margin-top:6px}
+.legend{display:grid;gap:10px;margin:0;padding:0}
+.legend li{display:grid;grid-template-columns:14px minmax(110px,auto) auto;justify-content:start;column-gap:14px;gap:10px;align-items:baseline;font-size:15px}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block;transform:translateY(1px)}
+.legend b{font-variant-numeric:tabular-nums}
+.legend small{color:var(--t2);font-size:13px;font-variant-numeric:tabular-nums}
+@media (min-width:560px){.plate{grid-template-columns:auto 1fr;gap:28px}.ring{width:200px;margin:0}}
+.status{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.layout{display:block}
+@media (min-width:1024px){.layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}}
+@media (max-width:400px){.card{padding:18px}}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+<div id="app">
+    <section class="hero" aria-labelledby="title">
+    <nav class="heronav" aria-label="Main"><a class="navbtn" href="#login" data-a="nav-account" data-page="login"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0"/><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/></svg>Log in / Sign up</a><button class="themebtn" data-a="theme" id="themebtn" aria-label="Switch to dark theme"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg></button></nav><p class="navnote" id="navnote" aria-live="polite" hidden></p>
+    <div class="hero-text">
+      <span class="chip"><span class="dot" aria-hidden="true"></span>For new cooks</span>
+      <h1 id="title">Plate Check</h1>
+      <p class="tag">Calories and nutrients for any recipe</p>
+      <p class="sub" id="sub"></p>
+      <button class="btn intro-open" data-a="intro-open" id="introopen" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></svg>What is Plate Check?</button>
+    </div>
+    
+  </section>
+  <div class="layout">
+    <div>
+      <section class="card slim" id="datacard" aria-labelledby="dh"></section>
+      <div id="welcome"></div>
+      <section class="card raised" aria-labelledby="eh">
+        <h2 id="eh">Your recipe</h2>
+        <label class="l" for="recipe">Ingredients and instructions</label>
+        <div id="msgs"></div>
+        <div class="uprow"><button class="btn upbtn" data-a="openfile" id="openfilebtn" aria-describedby="filehelp"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z"/><path d="M12 11v6"/><path d="M9.5 13.5l2.5 -2.5l2.5 2.5"/></svg>Upload text recipe file</button><input type="file" id="rfile" accept=".txt,.text,.md,.csv,text/plain,text/csv" hidden></div><textarea id="recipe" placeholder="Cut &amp; paste recipe or drag file into the box" rows="12" aria-describedby="rhelp"></textarea>
+        <div class="tarow"><p id="rhelp" class="hint">Give each ingredient an amount, like "2 cups flour". Labels and lists work too, like "Sauce: 1 cup milk, 2 eggs". Numbered steps are ignored.<span id="filehelp" class="vh"> Reads a .txt or .csv file. The file stays on your device.</span></p><div class="tbtns"><button class="btn upbtn" data-a="sample" id="samplebtn" hidden><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5l0 14"/><path d="M5 12l14 0"/></svg>Try the sample recipe</button><button class="btn btn-g" data-a="clear" id="clearbtn" hidden><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg>Clear recipe</button></div></div>
+        <div style="margin-top:14px"><label class="l" for="rname">Recipe name (optional)</label><input type="text" id="rname"></div>
+        <fieldset><legend>Servings</legend><div class="seg" id="serv"></div></fieldset>
+        <fieldset><legend>Health goal (optional)</legend><div class="seg" id="goal"></div></fieldset>
+        <div class="acts" style="margin-top:16px"><button class="btn btn-p" data-a="save" id="savebtn" data-page="login"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2"/><circle cx="12" cy="14" r="2"/><path d="M14 4l0 4l-6 0l0 -4"/></svg>Log in to save recipe</button><span id="savehelp" class="hint" aria-live="polite"></span></div>
+      </section>
+    </div>
+    <div>
+      <div id="out"></div>
+      <section class="card" id="savedcard" aria-labelledby="sh" tabindex="-1"></section>
+    </div>
+  </div>
+</div>
+<!-- Ingredient data loads from foods.csv (fetched by the script below). -->
+<dialog id="intro" aria-labelledby="introh" aria-describedby="introbody">
+  <div class="intro-photo"><button class="themebtn intro-x" data-a="intro-close" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></button></div>
+  <div class="intro-body">
+    <span class="chip"><span class="dot" aria-hidden="true"></span>Welcome to Plate Check</span>
+    <h2 id="introh">Want to eat healthier but not sure where to start?</h2>
+    <div id="introbody">
+      <p>Recipes are everywhere, but most don't give you the information you need to see if the recipe matches your health goals. And once you change an ingredient or the number of servings, any information they did give you no longer fits.</p>
+      <p>That's where Plate Check comes in. Paste any recipe and we break it down into calories, protein, fat, carbs, sugars, fiber, calcium, and potassium, for the whole dish and for each serving. Swap an ingredient and the numbers update.</p>
+    </div>
+    <ol class="steps">
+      <li><b>Paste a recipe</b><span>Ingredients and steps, as written</span></li>
+      <li><b>Check the matches</b><span>Fix anything that looks off</span></li>
+      <li><b>See the nutrition</b><span>Per dish and per serving</span></li>
+    </ol>
+    <div class="intro-acts"><button class="btn btn-p" data-a="intro-start" id="introgo">Start checking recipes</button><p class="hint">No sign-up needed to check a recipe.</p></div>
+  </div>
+</dialog>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),root=document.documentElement;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+const mem={};
+const sget=k=>{try{const v=localStorage.getItem(k);return v==null?(mem[k]===undefined?null:mem[k]):JSON.parse(v)}catch(e){return mem[k]===undefined?null:mem[k]}};
+const sset=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const ML={tsp:4.93,teaspoon:4.93,teaspoons:4.93,tbsp:14.79,tbs:14.79,tablespoon:14.79,tablespoons:14.79,cup:236.59,cups:236.59,ml:1,milliliter:1,milliliters:1,l:1000,liter:1000,liters:1000,pint:473.18,pints:473.18,quart:946.35,quarts:946.35};
+const GR={g:1,gram:1,grams:1,kg:1000,oz:28.35,ounce:28.35,ounces:28.35,lb:453.6,lbs:453.6,pound:453.6,pounds:453.6};
+const CONT=new Set("can cans jar jars package packages pack packs bag bags box boxes carton cartons bottle bottles tin tins".split(" "));
+const PU={clove:"clove",cloves:"clove",pinch:"pinch",pinches:"pinch",slice:"slice",slices:"slice"};
+const PUG={clove:{garlic:3,"":3},pinch:{"":0.4},slice:{bread:30,cheese:21,bacon:12,ham:28,tomato:20}};
+const PIECE={egg:50,onion:110,"garlic clove":3,garlic:3,tomato:120,banana:118,potato:170,"sweet potato":130,carrot:60,apple:180,lemon:60,lime:44,orange:130,avocado:150,"bell pepper":120,zucchini:200,cucumber:300,"chicken breast":170,"chicken thigh":110,tortilla:45,"green onion":15,"green onions":15,scallion:15,scallions:15,"spring onion":15,"spring onions":15,"green chili":5,"green chilli":5,chili:5,chilli:5,"green chile":5,cashew:1.5,cashews:1.5,"cashew nut":1.5,"cashew nuts":1.5,almond:1.2,almonds:1.2,"curry leaves":0.3};
+const DENS={water:1,milk:1.03,"olive oil":0.92,oil:0.92,butter:0.96,"peanut butter":1.08,flour:0.53,"chickpea flour":0.39,sugar:0.85,"brown sugar":0.93,"powdered sugar":0.51,rice:0.78,honey:1.42,"maple syrup":1.32,syrup:1.32,salt:1.2,oats:0.34,yogurt:1.03,"greek yogurt":1.0,cream:1.0,"sour cream":1.0,cheese:0.47,parmesan:0.42,"soy sauce":1.1,vinegar:1.0,broth:1.0,stock:1.0,juice:1.04,ketchup:1.1,mayonnaise:0.92,"tomato sauce":1.03,blueberries:0.63,berries:0.6,strawberries:0.6,broccoli:0.38,spinach:0.13,peas:0.6,corn:0.65,beans:0.75,lentils:0.8,chickpeas:0.7,"chia seeds":0.67,almonds:0.6,walnuts:0.5,"cocoa powder":0.36,cornstarch:0.53,"baking powder":0.9,"baking soda":0.9,"curry powder":0.42,"chili powder":0.5,"garlic powder":0.66,cinnamon:0.53,cumin:0.43,paprika:0.46,"black pepper":0.49,"coconut milk":0.96,"curry paste":1.05,paste:1.05,"pepper flakes":0.37,"chili flakes":0.37,"cooked rice":0.66,"cooked jasmine rice":0.66,"cooked brown rice":0.66,onion:0.68,"red onion":0.68,vegetables:0.6,"mixed vegetables":0.6,"tomato puree":1.04,"tomato paste":1.1,turmeric:0.63,coriander:0.4,"coriander leaves":0.07,cilantro:0.07,"garam masala":0.4,"chili powder":0.54,"chilli powder":0.54,"fenugreek leaves":0.15,"kasuri methi":0.15,methi:0.15,ginger:0.6,"ginger garlic paste":1.05,garlic:0.6,"cauliflower":0.45,"green beans":0.45,potatoes:0.65,carrots:0.55,"mustard seeds":0.65,"fennel seeds":0.4,"cardamom":0.4,cloves:0.4,"cashew paste":1.05,"sweet potato":0.55,potato:0.65,kale:0.28,arugula:0.1,"mixed greens":0.12,mint:0.1,chives:0.2,parsley:0.25,"oyster sauce":1.2,"hoisin sauce":1.2,"fish sauce":1.2,"mushroom sauce":1.1,sauce:1.05,wine:1.0,"rice wine":1.0,mirin:1.15,cornstarch:0.53,"white pepper":0.49,tamari:1.1,"sesame oil":0.92,mushrooms:0.3,zucchini:0.5,"bell pepper":0.6,"bell peppers":0.6,basil:0.1,oregano:0.2,"italian herbs":0.2,"italian seasoning":0.2,"crushed tomatoes":1.04,corn:0.65};
+const FR={"\u00bd":0.5,"\u00bc":0.25,"\u00be":0.75,"\u2153":1/3,"\u2154":2/3,"\u215b":0.125};
+const keyIn=(map,name)=>{const s=" "+name+" ";let best=null;for(const k in map)if(k&&s.includes(" "+k)&&(!best||k.length>best.length))best=k;return best};
+function pq(s){let t=0,f=false;for(const x of s.trim().split(/\s+/)){if(FR[x]!==undefined){t+=FR[x];f=true}else if(/^\d+\/\d+$/.test(x)){const[a,b]=x.split("/").map(Number);t+=a/b;f=true}else if(/^\d*\.?\d+$/.test(x)){t+=Number(x);f=true}else return f?t:null}return f?t:null}
+function parseLine(raw){const pk=raw.match(/\(\s*(about|approx\.?|approximately|around|~|total|in total)?\s*(\d*\.?\d+)\s*-?\s*(oz|ounces?|g|grams?|kg|lbs?|pounds?|ml)\.?\s*(total|in total|each)?\s*\)/i);const pack=pk?Number(pk[2])*(GR[pk[3].toLowerCase()]||ML[pk[3].toLowerCase()]||1):null;const packTotal=!!(pk&&(/total/i.test(pk[1]||"")||/total/i.test(pk[4]||"")||(/about|approx|around|~/i.test(pk[1]||"")&&!/each/i.test(pk[4]||""))));
+const clean=raw.replace(/\(.*?\)/g,"").replace(/^\d+[.)]\s+/,"").replace(/(\d)([\u00bd\u00bc\u00be\u2153\u2154\u215b])/g,"$1 $2").replace(/\s+/g," ").trim().replace(/^(\d+\/\d+|\d*\.?\d+)\s*(?:-|\u2013|to)\s*(\d+\/\d+|\d*\.?\d+)(?=\s)/i,(m,a,b)=>String(+((pq(a)+pq(b))/2).toFixed(3)));
+const m=clean.match(/^((?:\d+\s+)?(?:\d+\/\d+|\d*\.?\d+|[\u00bd\u00bc\u00be\u2153\u2154\u215b])(?:\s+(?:\d+\/\d+|[\u00bd\u00bc\u00be\u2153\u2154\u215b]))?)\s*([a-zA-Z]+)?\.?\s+(.*)$/);
+if(!m)return{raw,qty:null,unit:null,name:clean.split(",")[0].toLowerCase()};
+const qty=pq(m[1]);let unit=m[2]?m[2].toLowerCase():null,name=m[3],cont=false,pu=null;
+if(unit&&CONT.has(unit)){cont=true;if(/^(can|cans|tin|tins)$/.test(unit)&&!/canned/i.test(name))name=name.split(",")[0]+" canned";unit=null}else if(unit&&PU[unit]){pu=PU[unit];unit=null}else if(unit&&!ML[unit]&&!GR[unit]){name=unit+" "+name;unit=null}
+name=name.split(",")[0].replace(/^of\s+/i,"").replace(/\s+(mixed with|for|such as|like|to serve|to garnish|as needed)\b.*$/i,"").toLowerCase().trim();
+const alt=name.split(/\s+or\s+/);if(alt.length>1){const a=alt[0].trim().split(" "),bw=alt[1].trim().split(" ");name=(!(a.length===1&&(SYN[a[0]]||DENS[a[0]]||PIECE[a[0]]||STAPLE[a[0]]))&&a.filter(w=>!/^(cooked|dried|dry|raw|canned|fresh|frozen|uncooked|chopped|diced|sliced|minced|grated|shredded|ground)$/.test(w)).length===1&&bw.length>1&&!a.includes(bw[bw.length-1]))?alt[0].trim()+" "+bw[bw.length-1]:alt[0].trim()}
+let pk2=cont||pack?pack:null;if(pk2&&packTotal&&qty>0)pk2=pk2/qty;
+return{raw,qty,unit,name,pack:pk2,cont,pu}}
+function toGrams(p){if(p.qty==null)return null;if(p.unit&&GR[p.unit])return p.qty*GR[p.unit];let k;
+if(p.unit&&ML[p.unit]){k=keyIn(DENS,p.name);return k?p.qty*ML[p.unit]*DENS[k]:null}
+if(p.pack)return p.qty*p.pack;if(p.cont)return null;
+if(p.pu){const t=PUG[p.pu];k=keyIn(t,p.name);if(k)return p.qty*t[k];return t[""]!==undefined?p.qty*t[""]:null}
+k=keyIn(PIECE,p.name);return k?p.qty*PIECE[k]:null}
+const NOT=/\b(degrees?|minutes?|mins?|hours?|seconds?|preheat|oven|servings?)\b|\u00b0/i;
+const FILL=new Set("chopped fresh large small medium diced minced sliced peeled grated softened melted finely roughly optional to taste of a the cubed crumbled shredded florets full soaked blanched ground_ mixed_".split(" "));
+const SYN={kale:"kale raw","sweet potato":"sweet potato raw","sweet potatoes":"sweet potato raw",mint:"spearmint fresh","fresh mint":"spearmint fresh","red onion":"yellow onion raw","pickled onion":"yellow onion raw","pickled onions":"yellow onion raw","smoked paprika":"paprika",spinach:"spinach raw",arugula:"arugula",rocket:"arugula","mixed greens":"green lettuce",chives:"chives raw",parsley:"parsley fresh","avocado oil":"avocado oil","soy sauce":"soy sauce",tofu:"tofu raw","shaoxing wine":"cooking wine","shaoxing":"cooking wine","rice wine":"cooking wine","chinese cooking wine":"cooking wine",mirin:"cooking wine","ground black pepper":"black pepper","black pepper":"black pepper","ground white pepper":"white pepper","white pepper":"white pepper",tamari:"soy sauce","green onion":"spring onion scallions","green onions":"spring onion scallions","spring onion":"spring onion scallions","bell peppers":"fresh red bell pepper raw","red bell peppers":"fresh red bell pepper raw","green bell pepper":"fresh green bell pepper raw","green bell peppers":"fresh green bell pepper raw",capsicum:"fresh red bell pepper raw",zucchini:"zucchini raw",courgette:"zucchini raw",mushrooms:"mushrooms cooked",mushroom:"mushrooms cooked","button mushrooms":"mushrooms cooked","baby corn":"corn raw",corn:"corn raw","sweet corn":"corn raw","extra virgin olive oil":"olive oil","olive oil":"olive oil","basil leaves":"basil fresh",basil:"basil fresh","fresh basil":"basil fresh","italian herbs":"oregano dried","italian seasoning":"oregano dried","mixed herbs":"oregano dried","dried herbs":"oregano dried",oregano:"oregano dried","parmesan cheese":"parmesan cheese grated",parmesan:"parmesan cheese grated","crushed tomatoes":"tomatoes canned","mixed vegetables":"mixed vegetables cooked","mixed chopped vegetables":"mixed vegetables cooked","mixed veggies":"mixed vegetables cooked",vegetables:"mixed vegetables cooked","ginger garlic paste":"garlic","garlic paste":"garlic","ginger paste":"ginger root",ginger:"ginger root","fresh ginger":"ginger root","green chili":"serrano pepper","green chilli":"serrano pepper","green chile":"serrano pepper","green chilies":"serrano pepper","green chillies":"serrano pepper",chili:"serrano pepper",chilli:"serrano pepper","tomato puree":"tomato puree canned","tomato puree canned":"tomato puree canned","turmeric powder":"turmeric ground",turmeric:"turmeric ground","ground turmeric":"turmeric ground","haldi":"turmeric ground","red chili powder":"paprika","red chilli powder":"paprika","chili powder":"cayenne pepper","chilli powder":"cayenne pepper","lal mirch":"cayenne pepper","coriander powder":"coriander seeds","ground coriander":"coriander seeds","dhania powder":"coriander seeds","cumin powder":"cumin seeds","ground cumin":"cumin seeds",cumin:"cumin seeds",jeera:"cumin seeds","ginger powder":"ginger ground","ground ginger":"ginger ground","kasuri methi":"fenugreek seeds","dried fenugreek leaves":"fenugreek seeds","fenugreek leaves":"fenugreek seeds",methi:"fenugreek seeds","coriander leaves":"coriander leaves raw","fresh coriander leaves":"coriander leaves raw",oil:"vegetable oil","cooking oil":"vegetable oil","neutral oil":"vegetable oil",ghee:"butter unsalted",cashews:"cashew nuts raw",cashew:"cashew nuts raw","cashew nuts":"cashew nuts raw","cashew paste":"cashew nuts raw","green beans":"snap beans raw",peas:"peas raw","green peas":"peas raw",cauliflower:"cauliflower raw","potatoes":"potato raw",scallions:"spring onion scallions",scallion:"spring onion scallions","green onions":"spring onion scallions",cilantro:"coriander leaves raw","bell pepper":"fresh red bell pepper raw",carrot:"carrots raw",carrots:"carrots raw","rolled oats":"oats","red bell pepper":"fresh red bell pepper raw","all purpose flour":"all purpose wheat flour",flour:"all purpose wheat flour",sugar:"white sugar",butter:"butter unsalted",milk:"milk whole 3 25","heavy cream":"heavy whipping cream",egg:"egg large",eggs:"egg large",onion:"yellow onion raw",onions:"yellow onion raw",tomato:"fresh tomato raw",tomatoes:"fresh tomato raw","chicken breast":"chicken breast raw","chicken thigh":"chicken thigh raw","pork chop":"pork chop raw",cheddar:"cheddar cheese","jasmine rice":"white rice cooked","cooked jasmine rice":"white rice cooked","basmati rice":"white rice cooked","cooked basmati rice":"white rice cooked","cooked white rice":"white rice cooked","brown rice":"brown rice cooked","cooked brown rice":"brown rice cooked","red pepper flakes":"cayenne pepper","crushed red pepper":"cayenne pepper","chili flakes":"cayenne pepper","chilli flakes":"cayenne pepper","extra firm tofu":"tofu raw","firm tofu":"tofu raw",rice:"white rice cooked",spaghetti:"spaghetti cooked",pasta:"spaghetti cooked",lentils:"lentils cooked",chickpeas:"chickpeas cooked","ground beef":"ground beef raw",salmon:"salmon raw",cod:"cod raw",tofu:"tofu raw",potato:"potato raw",potatoes:"potato raw",broccoli:"broccoli raw"};
+const cleanName=n=>{const j=norm(n).replace(/\bfull fat\b/g," ").replace(/\bsoaked( and)? ground\b/g," ").replace(/\b(soaked|blanched|kashmiri)\b/g," ").split(" ").filter(w=>w&&!FILL.has(w)).join(" ");return SYN[j]||j};
+const lastWord=n=>{const w=cleanName(n).split(" ");const l=w[w.length-1]||"";return SYN[l]||l};
+const QS="[\\d\\u00bd\\u00bc\\u00be\\u2153\\u2154\\u215b]";
+const LABEL=new RegExp("^[A-Za-z][A-Za-z /&'-]{0,30}:\\s*(?="+QS+")");
+const SPLIT=new RegExp("\\s*[,;]\\s*(?:and\\s+|or\\s+)?(?="+QS+")|\\s+(?:and|plus)\\s+(?="+QS+")");
+const LABELANY=/^[A-Za-z][A-Za-z /&'-]{0,30}:\s*/;
+const NOTLIST=/^(step|note|notes|tip|tips|instructions?|method|directions?|prep time|cook time|total time|serves|yield|equipment|tools|storage|variations?|substitutions?|nutrition|make ahead|serving|to serve)\b/i;
+const PROSE=/^(use|you|your|these|this|that|those|for|the|if|any|can|it|its|they|other|substitute|swap|try|a|an|we|i|optional|works?|feel|either|any)\b/i;
+const BODYAMT=/(\d+\s+\d+\/\d+|\d+\/\d+|\d*\.?\d+)\s*(?:heaping|heaped|level|rounded|generous)?\s*(cups?|tbsp|tablespoons?|tsp|teaspoons?|oz|ounces?|g|grams?|kg|lbs?|pounds?|ml|cans?)\b/i;
+const QUIET=new Set(["salt","pepper","black pepper","salt pepper","water","ice","oil for frying"]);
+const CITE=/\[\[?\d+\]?\([^)]*\)\]?|\[\d+\]|https?:\/\/\S+/g;
+const isQ=s=>/^[\d½¼¾⅓⅔⅛]/.test(s);
+const measured=(l,out)=>{for(const s of l.replace(/,?\s+and\s+(?![\d½¼¾⅓⅔⅛])[^,()]*$/i,"").split(SPLIT)){const x=s.trim();if(!x||NOT.test(x))continue;const p=parseLine(x);if(p.qty!==null&&p.name.length>1)out.push(p)}};
+const bareFood=l=>{let ph=l.split(/[.,;:(\u2014\u2013!?]|\s-\s/)[0].replace(/["\u201c\u201d']/g,"").trim();if(!ph||ph.split(/\s+/).length>3||NOTLIST.test(ph)||PROSE.test(ph))return null;const q=cleanName(ph);if(!q||q.length<3||QUIET.has(norm(ph)))return null;
+ if(STAPLE[q]||SYN[norm(ph)]||byName(q))return ph.toLowerCase();const r=run(q);return r.length&&r[0].score>=0.75&&decide(r)==="auto"?ph.toLowerCase():null};
+const extract=t=>{const out=[];t=t.replace(/\s+(?=[*\u2022\u25e6\u00b7\u2023\u2043\u25cb\u25a0\u25aa\u25cf]\s*[A-Za-z0-9\u00bd\u00bc\u00be\u2153\u2154\u215b])/g,"\n");for(let l of t.split(/\r\n|[\r\n\u2028\u2029\u0085\u000B\u000C]/)){l=l.replace(/[\u200B-\u200D\u2060\uFEFF\u00AD]/g,"").replace(/[\u00A0\u2007\u202F\t]/g," ").replace(CITE,"").replace(/\[[\s,]*\]/g,"").replace(/[\s,]+$/,"").trim().replace(/^[^\p{L}\p{N}]+/u,"");if(/^(?:step\s*)?\d+[.):]\s+(?![\d\u00bd\u00bc\u00be\u2153\u2154\u215b])/i.test(l)&&!/^\d+[.):]\s+[A-Za-z][A-Za-z \/&'-]{0,30}:\s*[\d\u00bd\u00bc\u00be\u2153\u2154\u215b]/.test(l))continue;l=l.replace(/^\d+[.)]\s+/,"");
+const labelled=LABELANY.test(l)&&!NOTLIST.test(l);l=l.replace(LABEL,"");if(!l)continue;
+if(isQ(l)){measured(l,out);continue}
+if(!labelled){const ph=bareFood(l);if(ph)out.push({raw:l.length>60?l.slice(0,57).trim()+'\u2026':l,qty:null,unit:null,name:ph,pack:null,cont:false,pu:null,noAmt:true});continue}
+const lab=l.match(LABELANY)[0].replace(/:\s*$/,"").trim(),body=l.replace(LABELANY,"").replace(/\([^)]*\)/g,"").replace(/[.\s]+$/,"");
+const pieces=body.split(/\s*[,;]\s*(?:and\s+)?|\s+and\s+/).map(s=>s.trim()).filter(Boolean);
+if(PROSE.test(body)||pieces.some(s=>s.split(" ").length>6)){if(lab.split(/\s+/).length>4||/\b(i|im|you|we|my|your|our|again|repeat|here|this|these|following|hello|hi|thanks|please|recipe|ingredients)\b/i.test(norm(lab)))continue;const names=lab.split(/\s*(?:&|\+|\band\b)\s*/i).map(s=>s.split(/\s+or\s+/i)[0].trim()).filter(Boolean);const am=body.match(BODYAMT);
+ names.forEach((n,ix)=>{if(QUIET.has(norm(n)))return;if(am&&ix===0&&names.length===1){const p=parseLine(am[1]+" "+am[2]+" "+n);if(p.qty!==null){p.raw=lab+" ("+am[0]+")";out.push(p);return}}const q=parseLine("1 "+n);if(q.name.length>1)out.push({raw:n,qty:null,unit:null,name:q.name,pack:null,cont:false,pu:null,noAmt:true})});continue}
+for(let x of body.split(/\s*[,;]\s*(?:and\s+)?|\s+and\s+/)){x=x.trim();x=x.replace(/\.+$/,"").trim();if(!x)continue;
+ if(isQ(x)){measured(x,out);continue}
+ if(x.split(" ").length>6||NOT.test(x))continue;
+ const k=norm(x).replace(/\b(to taste|freshly|ground|as needed|a pinch of|pinch of)\b/g," ").replace(/\s+/g," ").trim();if(!k||QUIET.has(k))continue;
+ const q=parseLine("1 "+x);if(q.name.length<2)continue;out.push({raw:x.charAt(0).toUpperCase()+x.slice(1),qty:null,unit:null,name:q.name,pack:null,cont:false,pu:null,noAmt:true})}}
+return out};
+const tri=s=>{const set=new Set();for(const w of s.split(" ")){if(!w)continue;const p="  "+w+" ";for(let i=0;i<p.length-2;i++)set.add(p.slice(i,i+3))}return set};
+const sim=(A,B)=>{let i=0;A.forEach(x=>{if(B.has(x))i++});const u=A.size+B.size-i;return u?i/u:0};
+let FOODS=[];
+const GEN=new Set("raw cooked canned fresh frozen dried whole large small medium unsalted salted ground low fat free reduced light lite plain sweetened unsweetened boiled baked fried roasted grilled steamed skinless boneless with without and in of the all purpose style mix".split(" "));
+const FORM=new Set("gravy broth stock sauce soup juice chips snacks snack dressing powder bread pie cake drink bar bars cereal spread candy cookies crackers flavored flour pancake pancakes fries mashed salad pasta noodles".split(" "));
+const STATE=["raw","cooked","canned","dried","dry"];
+const sameState=(a,b)=>{const A=a.split(" ").map(w=>w==="dry"||w==="dried"?"raw":w),B=b.split(" ").map(w=>w==="dry"||w==="dried"?"raw":w);const sa=STATE.find(s=>A.includes(s)),sb=STATE.find(s=>B.includes(s));return !sa||!sb||sa===sb};
+const isNew=(cand,orig)=>{const O=new Set(orig.split(" "));return cand.split(" ").some(w=>w.length>2&&!O.has(w)&&!GEN.has(w)&&!STATE.includes(w))};
+const keyw=s=>s.split(" ").filter(w=>w.length>2&&!GEN.has(w)&&!/^\d/.test(w));
+const HUE=new Set("yellow red green white black brown orange purple golden dark light extra firm soft hard raw cooked canned dried".split(" "));
+const sing=w=>w.length>3&&w.endsWith("s")?w.slice(0,-1):w;
+const heads=q=>{const w=q.split(" ").filter(x=>x&&!HUE.has(x));return w.slice(-2).map(sing)};
+const run=q=>{const T=tri(q),H=heads(q);return FOODS.map(f=>({f,s:sim(T,f.t)})).filter(x=>{if(x.f.s.includes(q))return true;const hit=!H.length||x.f.s.split(" ").some(w=>H.includes(sing(w)));return hit&&(x.s>0.3||(x.s>0.12&&H.length>0))}).map(x=>({food:x.f,score:x.s-(x.f.reliable?0:0.15)})).sort((a,b)=>b.score-a.score).slice(0,3)};
+
+const PASTA="pasta spaghetti penne macaroni fusilli rigatoni linguine fettuccine fettucine farfalle rotini orzo lasagna ziti shells elbow elbows tagliatelle bucatini angel hair capellini".split(" ");
+const STAPLE={};
+const addS=(keys,e)=>keys.forEach(k=>STAPLE[k]=e);
+// [dry row, cooked row, canned row, yield (dry to cooked weight, used only when no reliable dry row), cup g/ml dry, cup g/ml cooked, plain name]
+addS(PASTA,{dry:"macaroni raw",cooked:"spaghetti cooked",cupD:0.44,cupC:0.59,label:"pasta"});
+addS(["whole wheat pasta","whole wheat spaghetti","whole wheat penne","whole wheat macaroni","whole grain pasta"],{dry:"whole wheat macaroni dry",cooked:"whole wheat spaghetti cooked",cupD:0.44,cupC:0.59,label:"pasta"});
+addS(["rice","white rice","jasmine rice","basmati rice","long grain rice","long grain white rice"],{dry:"parboiled white rice raw",cooked:"white rice cooked",cupD:0.78,cupC:0.66,label:"rice"});
+addS(["brown rice"],{dry:"brown rice raw",cooked:"brown rice cooked",cupD:0.80,cupC:0.82,label:"rice"});
+addS(["wild rice"],{dry:"wild rice raw",cooked:"wild rice cooked",cupD:0.68,cupC:0.69,label:"rice"});
+addS(["lentils","lentil","red lentils","green lentils","brown lentils"],{dry:"pink lentils raw",cooked:"lentils cooked",cupD:0.81,cupC:0.84,label:"lentils"});
+addS(["chickpeas","chickpea","garbanzo beans","garbanzos"],{dry:"chickpeas raw",cooked:"chickpeas cooked",canned:"chickpeas canned",cupD:0.84,cupC:0.69,label:"chickpeas"});
+addS(["black beans"],{dry:"black beans raw",cooked:"black beans cooked",cupD:0.82,cupC:0.73,label:"beans"});
+addS(["pinto beans"],{dry:"pinto beans raw",cooked:"pinto beans cooked",canned:"pinto beans canned",cupD:0.82,cupC:0.72,label:"beans"});
+addS(["white beans","cannellini beans","cannellini"],{dry:"white beans raw",cooked:"white beans cooked",canned:"white beans canned",cupD:0.85,cupC:0.75,label:"beans"});
+addS(["navy beans"],{dry:"navy beans raw",cooked:"navy beans cooked",canned:"navy beans canned",cupD:0.88,cupC:0.77,label:"beans"});
+addS(["couscous"],{dry:"couscous dry",cooked:"couscous cooked",cupD:0.73,cupC:0.67,label:"couscous"});
+addS(["quinoa"],{dry:null,cooked:"quinoa cooked",yld:2.9,cupD:0.72,cupC:0.78,label:"quinoa"});
+addS(["barley","pearl barley"],{dry:null,cooked:"barley cooked",yld:3.0,cupD:0.85,cupC:0.66,label:"barley"});
+addS(["millet"],{dry:"millet raw",cooked:"millet cooked",cupD:0.85,cupC:0.73,label:"millet"});
+const byName=n=>{const s=norm(n);return FOODS.find(f=>f.s===s)||null};
+const COOKW=/\b(cooked|leftover|prepared|boiled|steamed)\b/,CANW=/\b(canned|can|cans|tin|tins)\b/,DRYW=/\b(dry|dried|uncooked|raw)\b/;
+function stapleCands(p){const t=norm(p.raw),nm=norm(p.name).replace(/\b(cooked|leftover|prepared|boiled|steamed|canned|dry|dried|uncooked|raw|of)\b/g," ").replace(/\s+/g," ").trim();
+const k=keyIn(STAPLE,nm);if(!k)return null;const e=STAPLE[k];
+const said=CANW.test(t)||p.cont?"canned":COOKW.test(t)?"cooked":DRYW.test(t)?"dry":null;const st=said||"dry";
+const drained=/\b(drained|rinsed)\b/.test(t);
+const mk=(state)=>{if(state==="dry"){if(e.dry){const f=byName(e.dry);if(f&&f.reliable)return{food:f,mode:{state:"dry",dens:e.cupD,tag:"dry "+e.label}}}const f=byName(e.cooked);if(f&&e.yld)return{food:f,mode:{state:"dry",dens:e.cupD,yld:e.yld,tag:"dry "+e.label+", worked out from cooked"}};if(e.dry){const f2=byName(e.dry);if(f2)return{food:f2,mode:{state:"dry",dens:e.cupD,tag:"dry "+e.label}}}return null}
+ if(state==="canned"){const f=e.canned?byName(e.canned):byName(e.cooked);if(!f)return null;return{food:f,mode:{state:"canned",dens:e.cupC,yld:(p.cont&&!p.unit&&drained)?0.6:null,tag:"canned "+e.label+(p.cont&&!p.unit&&drained?", drained weight":"")}}}
+ const f=byName(e.cooked);return f?{food:f,mode:{state:"cooked",dens:e.cupC,tag:"cooked "+e.label}}:null};
+const order=st==="dry"?["dry","cooked","canned"]:st==="cooked"?["cooked","dry","canned"]:["canned","cooked","dry"];
+const out=[];order.forEach((s,i)=>{if(s==="canned"&&!e.canned&&st!=="canned")return;const c=mk(s);if(c&&!out.some(o=>o.food===c.food&&o.mode.state===c.mode.state)){c.score=i===0?1:0.5;out.push(c)}});
+if(out.length&&!said)out[0].mode=Object.assign({},out[0].mode,{assumed:true});
+return out.length?out:null}
+const TYP={tofu:400,"soy sauce":30,"oyster sauce":18,"hoisin sauce":18,"fish sauce":15,"sesame oil":10,sauce:30,wine:20,"cooking wine":20,cornstarch:8,tamari:30,"sweet potato":260,potato:340,potatoes:340,kale:120,spinach:120,arugula:80,greens:100,"mixed greens":100,lettuce:150,"olive oil":27,oil:27,"avocado oil":27,butter:28,paprika:2,"smoked paprika":2,onion:110,"red onion":110,"pickled onion":60,"green onion":30,scallion:30,garlic:9,ginger:5,cilantro:10,coriander:10,mint:5,basil:6,parsley:10,chives:5,vinegar:30,sugar:12,carrots:120,carrot:120,"bell pepper":120,"bell peppers":240,zucchini:200,mushrooms:150,broccoli:200,cauliflower:300,tomato:240,tomatoes:240,"tomato puree":250,"crushed tomatoes":400,corn:150,peas:145,"mixed vegetables":450,vegetables:450,parmesan:30,cheese:60,"coconut milk":400,chickpeas:240,beans:240,cumin:2,turmeric:2,"chili flakes":1,cayenne:1,oregano:2,"italian herbs":2,lemon:60,lime:44,avocado:150,
+lentils:{d:190,c:400},quinoa:{d:170,c:370},rice:{d:185,c:320},pasta:{d:340,c:600},spaghetti:{d:340,c:600},penne:{d:340,c:600},couscous:{d:170,c:320},barley:{d:200,c:450},farro:{d:200,c:450}};
+const typFor=(p,r)=>{const k=keyIn(TYP,norm(p.name))||(r.food?keyIn(TYP,r.food.s):null);if(!k)return null;const v=TYP[k];return typeof v==="number"?v:(r.mode&&r.mode.state!=="dry"?v.c:v.d)};
+const CHOICE={"garam masala":["cumin seeds","coriander seeds","black pepper"],"chaat masala":["cumin seeds","coriander seeds","black pepper"],"curry powder":["curry powder","turmeric ground","cumin seeds"],"masala":["cumin seeds","coriander seeds","black pepper"]};
+const lookup=p=>{const sc=stapleCands(p);if(sc)return sc;const name=p.name;const q=cleanName(name);if(!q)return[];
+if(CHOICE[q]){const out=CHOICE[q].map(n=>byName(n)).filter(Boolean).map(f=>({food:f,score:0.5}));if(out.length)return out}
+let r=run(q);if(!r.length){const w=lastWord(name);if(w&&w!==q)r=run(w)}
+if(decide(r)!=="auto"){const pm=(p.raw.match(/\(([^()]*)\)/)||[])[1];if(pm&&!/[,/]|\bor\b|\d/.test(pm)){const q2=cleanName(pm);const r2=q2?run(q2):[];if(decide(r2)==="auto")return r2}}
+return r};
+const decide=c=>{if(!c.length)return"none";const a=c[0],b=c[1];return a.score>=0.6&&(!b||a.score-b.score>=0.15)?"auto":"choose"};
+function resolve(p,c,ov){ov=ov||{};const opts=c;if(ov.skipped)return{status:"skipped",options:opts};if(ov.custom){const u=ov.custom;return{status:"counted",custom:true,options:opts,contrib:{cal:u.cal,protein:u.protein||0,fat:u.fat||0,carbs:u.carbs||0}}}let food=ov.chosen;if(!food){const d=decide(c);if(d==="none")return{status:"unmatched",options:opts};if(d==="choose")return{status:"choose",options:opts};food=c[0].food}let mode=ov.chosen?(ov.mode||null):(c[0].mode||null);
+const g=ov.grams!=null?ov.grams:(mode&&mode.dens&&p.unit&&ML[p.unit]&&p.qty!=null?p.qty*ML[p.unit]*mode.dens:toGrams(p));
+if(g==null)return{status:"needsWeight",food,mode,options:opts};const ge=mode&&mode.yld?g*mode.yld:g;
+const contrib={};for(const k in food.n)contrib[k]=food.n[k]*ge/100;return{status:"counted",food,mode,grams:g,gEff:ge,contrib,estimate:!food.reliable,typical:!!ov.typical,options:opts}}
+const FIELDS=[["cal","Calories","kcal","A measure of energy. Most adults eat roughly 2,000 a day."],["protein","Protein","g","Helps build and repair muscle, and keeps you full longer."],["fat","Fat","g","A concentrated source of energy. Oils, butter, and nuts are high in fat."],["carbs","Carbs","g","The body's main fuel. Bread, rice, pasta, and fruit are high in carbs."],["sugars","Sugars","g","A type of carb. Sugar that is added to food is best kept low."],["fiber","Fiber","g","A carb your body does not digest. It helps digestion and keeps you full."],["calcium","Calcium","mg","Supports bones and teeth. Dairy and leafy greens are good sources."],["potassium","Potassium","mg","Helps muscles and nerves work. Bananas and potatoes are good sources."]];
+const GOALS=[{id:"none",label:"No goal"},{id:"calories",label:"Lower calories",key:"cal",daily:2000,dir:"lower"},{id:"protein",label:"More protein",key:"protein",daily:50,dir:"higher"},{id:"fiber",label:"More fiber",key:"fiber",daily:28,dir:"higher"}];
+const fmt=(v,u)=>(u==="kcal"||u==="mg")?Math.round(v).toLocaleString():(v<10?v.toFixed(1):Math.round(v).toLocaleString());
+const gmsg=(g,ps)=>{if(g.id==="calories")return"One serving is about "+Math.round(ps/2000*100)+"% of a 2,000 calorie day. For reference, a main meal is often 500 to 700 calories.";const pct=Math.round(ps/g.daily*100);return"One serving gives about "+pct+"% of a typical "+g.daily+" g "+g.id+" day. "+(pct>=20?"That counts as a high source.":pct<=5?"That is a low source.":"That is a moderate source.")};
+const NEED=["food","caloric_value_per_100g","protein_per_100g","fat_per_100g","carbs_per_100g","sugars_per_100g","fiber_per_100g","water_per_100g","calcium_mg_per_100g","potassium_mg_per_100g"];
+function splitLine(l){const out=[];let cur="",q=false;for(let i=0;i<l.length;i++){const c=l[i];if(c==='"'){if(q&&l[i+1]==='"'){cur+='"';i++}else q=!q}else if(c===","&&!q){out.push(cur);cur=""}else cur+=c}out.push(cur);return out}
+const DRYN=/\b(oil|oils|fat|lard|shortening|sugar|dried|dry|flakes|nut|nuts|powder|cracker|crackers|bran|seed|seeds|flour|cocoa|bouillon|granola|cereal|chips)\b/;
+function parseCSV(text){const lines=text.split(/\r?\n/).filter(l=>l.trim());if(lines.length<2)return{error:"That file is empty. Choose the ingredient data CSV file."};const head=splitLine(lines[0]).map(h=>h.trim().replace(/^\uFEFF/,""));const ix={};head.forEach((h,i)=>ix[h]=i);const miss=NEED.filter(h=>ix[h]===undefined);if(miss.length)return{error:"That file does not look like the ingredient data. It needs these columns: "+miss.join(", ")+"."};const out=[];for(let i=1;i<lines.length;i++){const c=splitLine(lines[i]);const name=(c[ix.food]||"").trim();if(!name)continue;const num=h=>Number(c[ix[h]])||0;const cal=num("caloric_value_per_100g"),p=num("protein_per_100g"),f=num("fat_per_100g"),cb=num("carbs_per_100g"),w=num("water_per_100g");const mass=p+f+cb+w,at=4*p+9*f+4*cb;const ok=!(mass<80||mass>103)&&!(Math.abs(at-cal)>Math.max(0.2*at,10))&&!(cal===0&&w<99.5)&&!(cal>900);const s=norm(name);let k=1;if(!ok&&cal>0&&mass>0&&mass<80&&Math.abs(at-cal)<=Math.max(0.2*at,3)&&(w>0||f/mass>=0.85||DRYN.test(s)))k=97/mass;
+const n={cal,protein:p,fat:f,carbs:cb,sugars:num("sugars_per_100g"),fiber:num("fiber_per_100g"),calcium:num("calcium_mg_per_100g"),potassium:num("potassium_mg_per_100g")};if(k!==1)for(const key in n)n[key]=n[key]*k;
+out.push({id:out.length,name,s,t:tri(s),reliable:ok,rescaled:k!==1,n})}return{foods:out}}
+const SAMPLE="2 cups all-purpose flour\n1 tbsp sugar\n1 tsp salt\n2 eggs\n1 cup milk\n2 tbsp butter\n\nWhisk the dry ingredients, then stir in the eggs, milk, and melted butter. Cook on a hot pan.";
+const S={fileErr:"",loadedFrom:null,text:SAMPLE,name:"",servings:4,goal:"none",ov:{},ui:{},tip:null,load:"loading",ready:false,dataErr:"",armed:null,saveMsg:"",pendingOv:null,returning:false,touched:false};
+let last=[],totals={counted:0,sum:{}};
+
+const ovOut=()=>JSON.stringify(S.ov,(k,v)=>(k==="chosen"&&v)?{__id:v.id}:v);
+const ovIn=o=>{for(const k in o){const c=o[k]&&o[k].chosen;if(c&&c.__id!==undefined){const f=FOODS[c.__id];if(f)o[k].chosen=f;else delete o[k].chosen}}return o};
+function setTheme(t){root.setAttribute('data-theme',t);sset("rn.theme",t);const b=$('#themebtn');b.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme');b.innerHTML=t==='dark'?'<svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></svg>':'<svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg>'}
+setTheme(sget("rn.theme")||'dark');
+$('#serv').innerHTML=[1,2,4,6,8].map(n=>'<label><input type="radio" name="serv" value="'+n+'"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5l10 -10"/></svg>'+n+'</label>').join('');
+$('#goal').innerHTML=GOALS.map(g=>'<label><input type="radio" name="goal" value="'+g.id+'"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5l10 -10"/></svg>'+g.label+'</label>').join('');
+function syncControls(){$('#recipe').value=S.text;$('#rname').value=S.name;const a=document.querySelector('input[name=serv][value="'+S.servings+'"]');if(a)a.checked=true;const b=document.querySelector('input[name=goal][value="'+S.goal+'"]');if(b)b.checked=true}
+let pt=null;
+function persist(){clearTimeout(pt);pt=setTimeout(flush,400)}
+function flush(){sset("rn.draft",{text:S.text,name:S.name,servings:S.servings,goal:S.goal,ov:ovOut()})}
+window.__PC={S,ovOut,ovIn,syncControls,render,flush,get totals(){return totals}};window.addEventListener("pagehide",flush);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush()});
+function renderData(){const el=$('#datacard');if(S.load==="loading")el.innerHTML='<h2 id="dh">Ingredient data</h2><p class="note">Loading the ingredient data.</p>';else if(S.load==="ready"){const est=FOODS.filter(f=>!f.reliable).length;el.innerHTML='<h2 id="dh">Ingredient data</h2><p class="note">'+FOODS.length.toLocaleString()+' ingredients built&nbsp;in. <span class="estnote">(Some ingredients are marked as estimates because their numbers may be less precise. We&#39;re investing in research to improve accuracy and grow our ingredient database.)</span></p>'}else el.innerHTML='<h2 id="dh">Ingredient data</h2><p class="note">We could not load the built-in ingredient data. Choose your ingredient data file instead. It is read in your browser and is not uploaded anywhere.</p><label class="l" for="csvfile" style="margin-top:10px">Ingredient data file (CSV)</label><input type="file" id="csvfile" accept=".csv,text/csv"><p class="err" role="alert">'+esc(S.dataErr)+'</p>'}
+function applyFoods(foods){FOODS=foods;if(S.pendingOv){try{S.ov=ovIn(JSON.parse(S.pendingOv))}catch(x){}S.pendingOv=null}S.ready=true;S.load="ready";renderData();render()}
+function optsHtml(i,r){return r.options.map((c,j)=>'<button class="btn btn-opt" data-a="pick" data-i="'+i+'" data-j="'+j+'"><span>'+esc(c.food.name)+(c.mode?' <span class="note">('+esc(c.mode.tag)+')</span>':'')+'</span>'+(c.food.reliable?'':'<span class="chip w">Estimate</span>')+'</button>').join('')+'<button class="btn btn-g" data-a="custom" data-i="'+i+'">None of these, enter my own values</button>'}
+const cf=(i,f,l)=>'<div><label class="l" for="c'+f+i+'">'+l+'</label><input type="text" inputmode="decimal" id="c'+f+i+'" data-f="'+f+'"></div>';
+const customForm=i=>'<div class="grid">'+cf(i,"cal","Calories for this amount")+cf(i,"protein","Protein in grams (optional)")+cf(i,"fat","Fat in grams (optional)")+cf(i,"carbs","Carbs in grams (optional)")+'</div><p class="err" role="alert"></p><div class="acts"><button class="btn" data-a="save-custom" data-i="'+i+'">Use these values</button><button class="btn btn-g" data-a="skip" data-i="'+i+'">Skip ingredient</button></div>';
+function rowHtml(x,i){const p=x.p,r=x.r,ov=S.ov[p.raw],ui=S.ui[p.raw];let h='<li class="row s-'+r.status+(r.estimate?' s-est':'')+'"><p>'+esc(p.raw)+'</p>';const reset=ov&&Object.keys(ov).length?'<button class="btn btn-g" data-a="reset" data-i="'+i+'">Reset</button>':'';
+if(r.status==="counted"){h+='<p class="note" style="margin-top:2px">'+(r.custom?'Counted with your values.':'Matched to <strong>'+esc(r.food.name)+'</strong><span class="gpill">'+Math.round(r.grams)+' g</span>'+(r.typical?'<span class="stag">Typical amount</span>':'')+(r.mode?'<span class="stag">'+(r.mode.assumed?'Assumed ':'')+esc(r.mode.assumed?r.mode.tag:r.mode.tag.charAt(0).toUpperCase()+r.mode.tag.slice(1))+(r.mode.yld?', about '+Math.round(r.gEff)+' g':'')+'</span>':''))+'</p>'+(r.mode&&r.mode.assumed?'<p class="hint" style="margin-top:2px">Recipes usually list this dry. If yours is already cooked, tap Change match.</p>':'');if(r.estimate)h+='<p class="warn"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 9v4"/><path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0z"/><path d="M12 16h.01"/></svg><span><span class="chip w">Estimate</span> Data for this item are not as precise.</span></p>';h+='<div class="acts">'+(!r.custom&&r.options.length?'<button class="btn btn-g" data-a="change" data-i="'+i+'">Change match</button>':'')+'<button class="btn btn-g" data-a="custom" data-i="'+i+'">Enter my own values</button><button class="btn btn-g" data-a="skip" data-i="'+i+'">Skip ingredient</button>'+reset+'</div>';if(ui==="change")h+=optsHtml(i,r)}
+else if(r.status==="choose")h+='<p class="note">Pick the closest match.</p>'+optsHtml(i,r);
+else if(r.status==="unmatched"){h+='<p class="note">We could not find this ingredient in our ingredient data.</p>';if(ui!=="custom")h+='<div class="acts"><button class="btn" data-a="custom" data-i="'+i+'">Enter my own values</button><button class="btn btn-g" data-a="skip" data-i="'+i+'">Skip ingredient</button></div>'}
+else if(r.status==="needsWeight")h+='<p class="note">Matched to <strong>'+esc(r.food.name)+'</strong>'+(p.noAmt?'. The recipe gives no amount for this.':', but we cannot tell how much this amount weighs.')+'</p><label class="l" for="w'+i+'" style="margin-top:8px">'+(p.noAmt?'How many grams do you use?':'How many grams is this?')+'</label><input type="text" inputmode="decimal" id="w'+i+'" data-f="grams" style="width:160px;max-width:100%"><p class="err" role="alert"></p><div class="acts"><button class="btn" data-a="save-weight" data-i="'+i+'">Use this weight</button>'+((t=>t?'<button class="btn" data-a="typical" data-i="'+i+'" data-g="'+t+'">Use a typical amount ('+t+' g)</button>':'')(p.noAmt?typFor(p,r):null))+'<button class="btn btn-g" data-a="skip" data-i="'+i+'">Skip ingredient</button></div>';
+else if(r.status==="skipped")h+='<p class="note">Not counted in the totals.</p><div class="acts"><button class="btn" data-a="reset" data-i="'+i+'">Add it back</button></div>';
+if(ui==="custom")h+=customForm(i);return h+'</li>'}
+function renderSaved(){const el=$('#savedcard');if(window.PCAuth&&window.PCAuth.user){window.PCAuth.renderSaved(el);return}el.innerHTML='<h2 id="sh">Saved recipes</h2><div class="savelogin"><a class="btn btn-p" href="#login" data-a="saved-login" data-page="login"><svg class=\"ic\" viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0\"/><path d=\"M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2\"/></svg>Log in for saved recipes</a><p class="note" id="savednote" aria-live="polite"></p></div>'}
+let lastMh=null;
+const RFILE_MAX=500000;
+function csvToText(t){const rows=t.split(/\r?\n/).filter(r=>r.trim()).map(r=>splitLine(r).map(x=>x.trim()));if(!rows.length)return"";const H=rows[0].map(x=>x.toLowerCase());const find=re=>H.findIndex(x=>re.test(x));
+const qi=find(/^(qty|quantity|amount|amt|count)$/),ui=find(/^(unit|units|measure|measurement|uom)$/),ni=find(/^(ingredient|ingredients|item|items|name|food|product)$/),pi=find(/^(note|notes|prep|preparation|comment|comments)$/);
+const header=ni>=0||qi>=0||ui>=0;const body=header?rows.slice(1):rows;
+return body.map(r=>{if(ni>=0){const parts=[qi>=0?r[qi]:"",ui>=0?r[ui]:"",r[ni]||""].filter(Boolean).join(" ");return pi>=0&&r[pi]?parts+", "+r[pi]:parts}return r.filter(Boolean).join(" ")}).filter(Boolean).join("\n")}
+async function loadRecipeFile(file){S.fileErr="";const nm=file.name||"recipe";const ext=((nm.match(/\.([a-z0-9]+)$/i)||[])[1]||"").toLowerCase();
+ if(!["txt","text","md","csv"].includes(ext)&&!/^text\//.test(file.type||"")){S.fileErr="Choose a text file (.txt) or a CSV file (.csv).";render();return}
+ if(file.size>RFILE_MAX){S.fileErr="That file is too large. Choose a recipe file under 500 KB.";render();return}
+ let t;try{t=await file.text()}catch(x){S.fileErr="We could not read that file. Try choosing it again.";render();return}
+ t=t.replace(/^\uFEFF/,"");if(ext==="csv"||file.type==="text/csv")t=csvToText(t);
+ if(!t.trim()){S.fileErr="That file is empty. Choose a file with a recipe in it.";render();return}
+ S.cleared=S.text.trim()?{text:S.text,name:S.name,ov:S.ov,ui:S.ui,file:nm}:null;S.loadedFrom=nm;
+ S.text=t.trim();S.name=nm.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").replace(/\s+/g," ").trim();S.ov={};S.ui={};S.returning=false;S.saveMsg="";S.touched=true;syncControls();render();$('#recipe').focus()}
+function renderMsgs(parsed){let mh='';if(S.fileErr)mh+='<p class="note ferr" role="alert" style="margin-bottom:8px">'+esc(S.fileErr)+'</p>';if(S.loadedFrom&&!S.cleared)mh+='<p class="note" style="margin-bottom:8px">Recipe loaded from '+esc(S.loadedFrom)+'.</p>';if(S.cleared)mh+='<p class="note" style="margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px">'+(S.cleared.file?'Recipe loaded from '+esc(S.cleared.file)+'.':'Recipe cleared.')+' <button class="btn btn-g" data-a="undo-clear">Undo</button></p>';$('#clearbtn').hidden=!S.text.trim();$('#samplebtn').hidden=!!S.text.trim();if(S.text===SAMPLE)mh+='<p class="note" style="margin-bottom:8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px"><span class="chip">Sample recipe</span> Replace it with your own, or tap Clear recipe below the box.</p>';if(S.touched&&S.text.trim()&&!parsed.length)mh+='<p class="note" style="margin-bottom:6px">We could not find any ingredients. Give each one an amount, like "2 cups flour".</p>';if(mh!==lastMh){$('#msgs').innerHTML=mh;lastMh=mh}}
+function render(){try{renderInner()}catch(err){try{$('#out').innerHTML='<section class="card raised"><h2>Something went wrong</h2><p class="note" style="margin-top:6px">Plate Check could not read this recipe. Reload the page and try again. If it keeps happening, share this message:</p><p class="note" style="margin-top:6px;font-family:monospace;color:var(--t1)">'+esc(String(err&&err.message||err))+'</p></section>'}catch(e2){}}}
+function renderInner(){const parsed=extract(S.text);renderMsgs(parsed);$('#sub').textContent=S.returning?'Welcome back. Your last recipe is ready to continue.':'Paste a recipe to see its calories and nutrients, for the whole recipe and for one serving.';
+last=[];totals={counted:0,sum:{}};
+if(!S.ready)$('#out').innerHTML='<p class="card raised note">'+(S.load==="loading"?'Loading the ingredient data.':'Load the ingredient data to see nutrition for your recipe.')+'</p>';
+else if(!parsed.length)$('#out').innerHTML='<p class="card raised note">Paste a recipe to see its calories and nutrients.</p>';
+else{last=parsed.map(p=>{const c=lookup(p);return{p,c,r:resolve(p,c,S.ov[p.raw])}});const sum={};let counted=0,not=0,est=0,cust=0,typ=0;last.forEach(x=>{const r=x.r;if(r.status==="counted"){counted++;if(r.estimate)est++;if(r.custom)cust++;if(r.typical)typ++;for(const k in r.contrib)sum[k]=(sum[k]||0)+r.contrib[k]}else not++});totals={counted,sum};const sv=S.servings,approx=not>0||est>0||cust>0||typ>0;
+const ps=k=>(sum[k]||0)/sv,eP=ps("protein")*4,eF=ps("fat")*9,eC=ps("carbs")*4,eT=eP+eF+eC;
+const parts=[["Carbs","carbs",eC,"var(--cta)"],["Fat","fat",eF,"var(--pr)"],["Protein","protein",eP,"var(--herb)"]];
+const R=80,Cf=2*Math.PI*R;let off=0;const arcs=parts.map(pt=>{const len=eT?pt[2]/eT*Cf:0;const gap=len>4?3:0;const a='<circle class="seg-arc" cx="100" cy="100" r="'+R+'" style="stroke:'+pt[3]+'" stroke-dasharray="'+Math.max(len-gap,0).toFixed(1)+' '+Cf.toFixed(1)+'" stroke-dashoffset="'+(-off).toFixed(1)+'"/>';off+=len;return a}).join('');
+const pct=v=>eT?Math.round(v/eT*100):0;
+const ringLabel='About '+Math.round(ps("cal"))+' calories per serving.'+(eT?' Energy from carbs '+pct(eC)+'%, fat '+pct(eF)+'%, protein '+pct(eP)+'%.':'');
+let h='<section class="card raised" aria-labelledby="nh"><h2 id="nh">Per serving</h2><div class="status" aria-live="polite">'+(approx?'<span class="chip w">Approximate</span><span class="note">'+counted+' counted, '+not+' not counted'+(est?', '+est+' using estimated values':'')+(cust?', '+cust+' using your own values':'')+(typ?', '+typ+' using typical amounts':'')+'.</span>':'<span class="chip ok">All counted</span><span class="note">All '+counted+' ingredients are in the totals.</span>')+'</div>';
+const nT=last.filter(x=>x.p.noAmt&&x.r.status==="needsWeight"&&typFor(x.p,x.r)).length;if(nT>0)h+='<div class="typcall"><p><strong>'+nT+(nT===1?' ingredient has':' ingredients have')+' no amount in the recipe.</strong> Fill in rough amounts for about 4 servings, then adjust any of them below.</p><button class="btn btn-p" data-a="typical-all">Use typical amounts for '+nT+(nT===1?' ingredient':' ingredients')+'</button></div>';
+h+='<div class="plate"><div class="ring" role="img" aria-label="'+esc(ringLabel)+'"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="'+R+'" style="stroke:var(--line)"/>'+arcs+'</svg><div class="center" aria-hidden="true"><b class="kcal">'+Math.round(ps("cal")).toLocaleString()+'</b><span>kcal per serving</span></div></div>';
+h+='<ul class="legend" aria-label="Where the calories come from">'+parts.map(pt=>'<li><i style="background:'+pt[3]+'" aria-hidden="true"></i><span>'+pt[0]+' <b>'+fmt(ps(pt[1]),"g")+' g</b></span><small>'+pct(pt[2])+'% of calories</small></li>').join('')+'</ul></div>';
+h+='<h2 style="margin-top:22px;font-size:17px">Full breakdown</h2><table style="margin-top:6px"><thead><tr><th scope="col">Nutrient</th><th scope="col">Whole recipe</th><th scope="col">Per serving</th></tr></thead><tbody>';
+FIELDS.forEach(f=>{const v=sum[f[0]]||0;h+='<tr><th scope="row">'+f[1]+' ('+f[2]+') <button class="tipb" data-a="tip" data-k="'+f[0]+'" aria-label="About '+f[1]+'"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 9h.01"/><path d="M11 12h1v4h1"/></svg></button></th><td>'+fmt(v,f[2])+'</td><td class="ps">'+fmt(v/sv,f[2])+'</td></tr>';if(S.tip===f[0])h+='<tr><td colspan="3" class="tipt">'+f[3]+'</td></tr>'});
+h+='</tbody></table></section>';const g=GOALS.find(x=>x.id===S.goal);
+if(g.id!=="none"){h+='<section class="card goal"><h2>Your goal: '+g.label.toLowerCase()+'</h2><p style="font-size:14px">'+gmsg(g,(sum[g.key]||0)/sv)+'</p><p class="note" style="margin-top:4px">These are general reference points, not personal advice.</p>';const swaps=[];last.forEach((x,i)=>{const r=x.r;if(r.status!=="counted"||!r.food||r.estimate)return;const cur=r.food.n[g.key];if(!cur)return;const T=r.food.t,K=keyw(r.food.s);if(!K.length)return;const best=FOODS.filter(f=>f.reliable&&f.id!==r.food.id&&sim(T,f.t)>0.3&&K.every(w=>f.s.split(" ").includes(w))&&!f.s.split(" ").some(w=>FORM.has(w)&&!r.food.s.split(" ").includes(w))&&sameState(r.food.s,f.s)&&isNew(f.s,r.food.s+" "+norm(x.p.name))).map(f=>({f,pct:(g.dir==="lower"?cur-f.n[g.key]:f.n[g.key]-cur)/cur*100})).filter(y=>y.pct>=15).sort((a,b)=>sim(T,b.f.t)-sim(T,a.f.t))[0];if(best)swaps.push({i,name:x.p.name,f:best.f,pct:Math.round(best.pct)})});
+if(swaps.length)swaps.sort((a,b)=>b.pct-a.pct).slice(0,3).forEach(s=>{h+='<div class="swap"><span>Swap '+esc(s.name)+' for <strong>'+esc(s.f.name)+'</strong>: about '+s.pct+'% '+(g.dir==="lower"?'fewer calories':'more '+g.id)+' per 100 g.</span><button class="btn" data-a="swap" data-i="'+s.i+'" data-id="'+s.f.id+'">Try this swap</button></div>'});else h+='<p class="note" style="margin-top:10px">No clear swaps found for this recipe.</p>';h+='</section>'}
+h+='<section class="card" aria-labelledby="ih"><h2 id="ih">Your ingredients</h2><p class="note">Check each match. Fix anything that looks wrong.</p>'+((n=>n>1?'<div class="acts" style="margin-top:10px"><button class="btn" data-a="typical-all">Use typical amounts for '+n+' ingredients</button><span class="hint">Rough amounts for about 4 servings. You can change any of them.</span></div>':'')(last.filter(x=>x.p.noAmt&&x.r.status==="needsWeight"&&typFor(x.p,x.r)).length))+'<ul>'+last.map(rowHtml).join('')+'</ul></section>';$('#out').innerHTML=h}
+$('#savehelp').textContent=S.saveMsg||'';
+renderSaved();persist()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=b.dataset.i,x=i!==undefined?last[+i]:null,raw=x?x.p.raw:null;if(a!=="save")S.saveMsg="";
+if(a==="nav-recipes"){e.preventDefault();const c=$('#savedcard');c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});c.focus({preventScroll:true});return}
+if(a==="saved-login"){e.preventDefault();flush();location.href="/login?next=saved";return}
+if(a==="nav-account"){e.preventDefault();if(window.PCAuth&&window.PCAuth.user){window.PCAuth.toggleMenu();return}flush();location.href="/login";return}
+if(a==="theme"){setTheme(root.getAttribute('data-theme')==="dark"?"light":"dark");return}
+if(a==="intro-open"){openIntro();return}
+if(a==="intro-close"||a==="intro-start"){closeIntro(a==="intro-start");return}
+if(a==="dismiss"){$('#welcome').innerHTML="";sset("rn.seen",true);return}
+if(a==="openfile"){S.fileErr="";$('#rfile').click();return}
+if(a==="sample"){S.text=SAMPLE;S.name="";S.ov={};S.ui={};S.cleared=null;S.loadedFrom=null;S.fileErr="";S.returning=false;syncControls();$('#recipe').focus()}
+else if(a==="clear"){if(!S.text.trim())return;S.loadedFrom=null;S.fileErr="";S.cleared={text:S.text,name:S.name,ov:S.ov,ui:S.ui};S.text="";S.name="";S.ov={};S.ui={};S.returning=false;S.saveMsg="";syncControls();$('#recipe').focus()}
+else if(a==="undo-clear"){const c=S.cleared;if(!c)return;S.loadedFrom=null;S.text=c.text;S.name=c.name;S.ov=c.ov;S.ui=c.ui;S.cleared=null;syncControls();$('#recipe').focus()}
+else if(a==="tip")S.tip=S.tip===b.dataset.k?null:b.dataset.k;
+else if(a==="pick"){const o=x.c[+b.dataset.j];S.ov[raw]={chosen:o.food};if(o.mode)S.ov[raw].mode=Object.assign({},o.mode,{assumed:false});S.ui[raw]=null}
+else if(a==="change")S.ui[raw]=S.ui[raw]==="change"?null:"change";
+else if(a==="custom")S.ui[raw]="custom";
+else if(a==="skip"){S.ov[raw]={skipped:true};S.ui[raw]=null}
+else if(a==="reset"){delete S.ov[raw];S.ui[raw]=null}
+else if(a==="typical"){S.ov[raw]=Object.assign({},S.ov[raw],{grams:+b.dataset.g,typical:true});S.ui[raw]=null}
+else if(a==="typical-all"){last.forEach(y=>{if(y.p.noAmt&&y.r.status==="needsWeight"){const t=typFor(y.p,y.r);if(t){const o=Object.assign({},S.ov[y.p.raw],{grams:t,typical:true});if(y.r.food&&!o.chosen){o.chosen=y.r.food;if(y.r.mode)o.mode=y.r.mode}S.ov[y.p.raw]=o}}})}
+else if(a==="swap"){const pr=S.ov[raw],cm=x.r&&x.r.mode;S.ov[raw]={chosen:FOODS[+b.dataset.id]};if(cm)S.ov[raw].mode=Object.assign({},cm,{assumed:false});if(pr&&pr.grams!=null)S.ov[raw].grams=pr.grams;S.ui[raw]=null}
+else if(a==="save-custom"||a==="save-weight"){const li=b.closest('li'),err=li.querySelector('.err');const num=f=>{const el=li.querySelector('[data-f="'+f+'"]');if(!el)return undefined;const s=el.value.trim();return s===""?undefined:Number(s)};
+if(a==="save-weight"){const gv=num("grams");if(gv===undefined||isNaN(gv)||gv<=0){err.textContent="Enter the weight in grams as a number, like 150.";return}S.ov[raw]=Object.assign({},S.ov[raw],{grams:gv})}
+else{const cal=num("cal");if(cal===undefined||isNaN(cal)||cal<0){err.textContent="Enter calories as a number, like 120.";return}const o=[num("protein"),num("fat"),num("carbs")];if(o.some(v=>v!==undefined&&(isNaN(v)||v<0))){err.textContent="Enter protein, fat, and carbs as numbers, like 4.5.";return}S.ov[raw]={custom:{cal,protein:o[0],fat:o[1],carbs:o[2]}};S.ui[raw]=null}}
+else if(a==="save"){if(window.PCAuth&&window.PCAuth.user){window.PCAuth.save();return}flush();location.href="/login?next=save";return}
+else return;
+render()});
+document.addEventListener('change',async e=>{const t=e.target;if(t.id==="rfile"){if(t.files&&t.files[0])await loadRecipeFile(t.files[0]);t.value="";return}if(t.name==="serv"){S.servings=+t.value;render()}else if(t.name==="goal"){S.goal=t.value;render()}
+else if(t.id==="csvfile"&&t.files[0]){S.dataErr="";try{const r=parseCSV(await t.files[0].text());if(r.error){S.dataErr=r.error;renderData();return}applyFoods(r.foods)}catch(err){S.dataErr="We could not read that file. Try choosing it again.";renderData()}}});
+$('#recipe').addEventListener('input',e=>{S.text=e.target.value;S.returning=false;S.cleared=null;S.loadedFrom=null;S.fileErr="";render()});
+$('#recipe').addEventListener('blur',()=>{S.touched=true;renderMsgs(extract(S.text));flush()});
+(()=>{const ta=$('#recipe');['dragenter','dragover'].forEach(ev=>ta.addEventListener(ev,e=>{if(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){e.preventDefault();ta.classList.add('drop')}}));['dragleave','dragend'].forEach(ev=>ta.addEventListener(ev,()=>ta.classList.remove('drop')));ta.addEventListener('drop',e=>{ta.classList.remove('drop');const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f){e.preventDefault();loadRecipeFile(f)}})})();
+$('#rname').addEventListener('input',e=>{S.name=e.target.value;persist()});
+const d=sget("rn.draft");if(d&&typeof d.text==="string"){S.text=d.text;S.name=d.name||"";S.servings=d.servings||4;S.goal=d.goal||"none";S.pendingOv=d.ov||null;S.returning=d.text.trim()!==""&&d.text!==SAMPLE}
+syncControls();
+if(!sget("rn.seen")){const w=$('#welcome');w.innerHTML='<div class="welcome"><span>Paste a recipe and see its calories and nutrients. Start with the sample below.</span><button class="btn btn-g" data-a="dismiss" aria-label="Dismiss welcome message" style="min-width:44px;padding:0"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg></button></div>'}
+document.addEventListener('keydown',e=>{if(e.key==="Escape"&&$('#intro').open)return;if(e.key==="Escape"&&$('#welcome').innerHTML){$('#welcome').innerHTML="";sset("rn.seen",true)}});
+renderData();render();
+const intro=$('#intro');
+let introFrom=null;
+function openIntro(){introFrom=document.activeElement;try{if(!intro.open)intro.showModal()}catch(e){intro.setAttribute("open","")}$('#introgo').focus({preventScroll:true});intro.scrollTop=0}
+function closeIntro(go){if(intro.open){if(typeof intro.close==="function")intro.close();else intro.removeAttribute("open")}if(go){const t=$('#eh');t.setAttribute('tabindex','-1');t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});t.focus({preventScroll:true})}}
+intro.addEventListener('close',()=>{const f=introFrom;introFrom=null;if(f&&f.id==="introopen"&&document.activeElement!==$('#eh'))f.focus({preventScroll:true})});
+intro.addEventListener('click',e=>{if(e.target===intro)closeIntro(false)});
+(()=>{let seen=false;try{seen=sessionStorage.getItem('rn.introSeen')==='1';sessionStorage.setItem('rn.introSeen','1')}catch(e){}if(!seen)openIntro()})();
+const useCsv=t=>{const r=parseCSV(t);if(r.error)throw r.error;applyFoods(r.foods)};
+const fail=err=>{S.load="manual";S.dataErr=typeof err==="string"?err:"";renderData();render()};
+if(window.FOODS_CSV){try{useCsv(window.FOODS_CSV)}catch(err){fail(err)}}
+else fetch("foods.csv").then(r=>{if(!r.ok)throw 0;return r.text()}).then(useCsv).catch(fail);
+})();
+</script>
+<script type="module" src="/pc-auth.js"></script>
+</body>
+</html>
