@@ -16,6 +16,7 @@ export type Database = {
     Tables: {
       saved_recipes: {
         Row: {
+          author_name: string
           created_at: string
           goal: string
           id: string
@@ -29,6 +30,7 @@ export type Database = {
           user_id: string
         }
         Insert: {
+          author_name?: string
           created_at?: string
           goal?: string
           id?: string
@@ -42,6 +44,7 @@ export type Database = {
           user_id?: string
         }
         Update: {
+          author_name?: string
           created_at?: string
           goal?: string
           id?: string
