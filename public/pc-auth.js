@@ -18,11 +18,13 @@ const A = {
     A.render();
     const { data, error } = await sb
       .from("saved_recipes")
-      .select("id,name,text,servings,goal,overrides,per_serving,created_at,updated_at")
+      .select("id,user_id,author_name,name,text,servings,goal,overrides,per_serving,created_at,updated_at")
       .order("updated_at", { ascending: false });
     A.loading = false;
     A.err = error ? "We could not load your saved recipes. Try again in a moment." : "";
-    A.list = data || [];
+    const all = data || [];
+    A.list = all.filter((r) => r.user_id === A.user.id);
+    A.others = all.filter((r) => r.user_id !== A.user.id);
     A.render();
   },
   render() {
@@ -53,7 +55,23 @@ const A = {
       }
       h += "</ul>";
     }
+    const o = A.others || [];
+    h += '<h3 class="pcsub">Recipes from other cooks</h3>';
+    if (!o.length) h += '<p class="note">No recipes from other cooks yet.</p>';
+    else {
+      h += '<ul class="pcsaved">';
+      for (const r of o) {
+        const cal = r.per_serving && r.per_serving.cal != null ? Math.round(r.per_serving.cal).toLocaleString() + " kcal per serving" : "No calories yet";
+        h += '<li><div><strong>' + esc(r.name) + '</strong><p class="note">By ' + esc(r.author_name || "a Plate Check cook") + " · " + r.servings + " servings · " + cal +
+          '</p></div><div class="acts"><button class="btn" data-pc="open" data-id="' + r.id + '" aria-label="Open ' + esc(r.name) + '">Open</button></div></li>';
+      }
+      h += "</ul>";
+    }
     el.innerHTML = h;
+  },
+  label(u) {
+    const m = u.user_metadata || {};
+    return m.full_name || m.name || (u.email || "").split("@")[0];
   },
   async save() {
     const P = PC();
@@ -78,6 +96,7 @@ const A = {
       totals: sum,
       per_serving: per,
       updated_at: new Date().toISOString(),
+      author_name: A.label(A.user),
     };
     S.saveMsg = "Saving.";
     P.render();
@@ -87,7 +106,7 @@ const A = {
     else {
       ({ error } = await sb.from("saved_recipes").insert(row));
       if (error && error.code === "23505") {
-        const { data } = await sb.from("saved_recipes").select("id,name");
+        const { data } = await sb.from("saved_recipes").select("id,name").eq("user_id", A.user.id);
         const m = (data || []).find((r) => r.name.toLowerCase() === name.toLowerCase());
         if (m) ({ error } = await sb.from("saved_recipes").update(row).eq("id", m.id));
       }
@@ -98,11 +117,11 @@ const A = {
   },
   open(id) {
     const P = PC();
-    const r = A.list.find((x) => x.id === id);
+    const r = A.list.find((x) => x.id === id) || (A.others || []).find((x) => x.id === id);
     if (!P || !r) return;
     const S = P.S;
     S.text = r.text;
-    S.name = r.name;
+    S.name = r.user_id === A.user.id ? r.name : r.name + " (my copy)";
     S.servings = r.servings;
     S.goal = r.goal || "none";
     S.ov = P.ovIn(JSON.parse(JSON.stringify(r.overrides || {})));
@@ -208,7 +227,7 @@ document.addEventListener("keydown", (e) => {
 
 const style = document.createElement("style");
 style.textContent =
-  ".pcsaved{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}.pcsaved li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:var(--raise)}.pcsaved li>div:first-child{min-width:0;flex:1 1 200px;overflow-wrap:anywhere}.pcsaved .acts{margin:0}.pcsaved .btn-g{margin-top:0}.pcmenu{display:grid;gap:6px}.pcmenu[hidden]{display:none}.pcname{max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}";
+  ".pcsaved{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}.pcsaved li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:var(--raise)}.pcsaved li>div:first-child{min-width:0;flex:1 1 200px;overflow-wrap:anywhere}.pcsaved .acts{margin:0}.pcsaved .btn-g{margin-top:0}.pcsub{font-family:Comfortaa,sans-serif;font-size:17px;margin:22px 0 4px}.pcmenu{display:grid;gap:6px}.pcmenu[hidden]{display:none}.pcname{max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}";
 document.head.appendChild(style);
 
 let cur = undefined;
