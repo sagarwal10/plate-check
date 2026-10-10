@@ -48,12 +48,6 @@ $("#forgot").addEventListener("click", () => {
   $("#email").focus();
 });
 
-$("#google").addEventListener("click", async () => {
-  $("#msg").textContent = "";
-  const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + home } });
-  if (error) $("#msg").textContent = "Google sign-in is not available right now. Use your email instead.";
-});
-
 $("#form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const email = $("#email").value.trim();
