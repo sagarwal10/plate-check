@@ -1,4 +1,6 @@
 import { sb } from "/pc-sb.js";
+import { createLovableAuth } from "https://esm.sh/@lovable.dev/cloud-auth-js@1.2.1";
+const lovableAuth = createLovableAuth();
 
 const $ = (s) => document.querySelector(s);
 const qs = new URLSearchParams(location.search);
@@ -48,6 +50,20 @@ $("#forgot").addEventListener("click", () => {
   $("#email").focus();
 });
 
+$("#google").addEventListener("click", async () => {
+  const err = $("#googleerr");
+  err.textContent = "";
+  const r = await lovableAuth.signInWithOAuth("google", { redirect_uri: location.origin + "/" });
+  if (r.redirected) return;
+  if (r.error) {
+    err.textContent = "Google sign-in did not finish. Try again or use your email.";
+    return;
+  }
+  const { error } = await sb.auth.setSession(r.tokens);
+  if (error) err.textContent = "Google sign-in did not finish. Try again or use your email.";
+  else location.href = home;
+});
+
 $("#form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const email = $("#email").value.trim();
@@ -89,7 +105,11 @@ $("#form").addEventListener("submit", async (e) => {
         return;
       }
       if (data.session) location.href = home;
-      else $("#msg").textContent = "Check your email for a link to confirm your account. Then log in here.";
+      else {
+        const r = await sb.auth.signInWithPassword({ email, password: pw });
+        if (r.error) $("#msg").textContent = "Your account is ready. Log in to continue.";
+        else location.href = home;
+      }
     } else if (mode === "forgot") {
       const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/reset-password" });
       if (error) setErr("emailerr", "We could not send the link. Try again in a moment.");
