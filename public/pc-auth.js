@@ -23,8 +23,18 @@ const A = {
     A.loading = false;
     A.err = error ? "We could not load your saved recipes. Try again in a moment." : "";
     const all = data || [];
+    const [{ data: fs }, { data: pr }] = await Promise.all([
+      sb.from("follows").select("followee_id").eq("follower_id", A.user.id),
+      sb.from("profiles").select("id,display_name,default_goal"),
+    ]);
+    const fset = new Set((fs || []).map((f) => f.followee_id));
+    A.names = {};
+    for (const p of pr || []) if (p.display_name) A.names[p.id] = p.display_name;
+    A.profile = (pr || []).find((p) => p.id === A.user.id) || null;
+    A.applyGoal();
     A.list = all.filter((r) => r.user_id === A.user.id);
-    A.others = all.filter((r) => r.user_id !== A.user.id);
+    A.friends = all.filter((r) => fset.has(r.user_id));
+    A.others = all.filter((r) => r.user_id !== A.user.id && !fset.has(r.user_id));
     A.render();
   },
   render() {
@@ -55,21 +65,35 @@ const A = {
       }
       h += "</ul>";
     }
-    const o = A.others || [];
-    h += '<h3 class="pcsub">Recipes from other cooks</h3>';
-    if (!o.length) h += '<p class="note">No recipes from other cooks yet.</p>';
+    const block = (title, o, empty) => {
+    h += '<h3 class="pcsub">' + title + '</h3>';
+    if (!o.length) h += '<p class="note">' + empty + '</p>';
     else {
       h += '<ul class="pcsaved">';
       for (const r of o) {
         const cal = r.per_serving && r.per_serving.cal != null ? Math.round(r.per_serving.cal).toLocaleString() + " kcal per serving" : "No calories yet";
-        h += '<li><div><strong>' + esc(r.name) + '</strong><p class="note">By ' + esc(r.author_name || "a Plate Check cook") + " · " + r.servings + " servings · " + cal +
+        h += '<li><div><strong>' + esc(r.name) + '</strong><p class="note">By ' + '<a href="/profile?u=' + r.user_id + '">' + esc((A.names && A.names[r.user_id]) || r.author_name || "a Plate Check cook") + '</a>' + " · " + r.servings + " servings · " + cal +
           '</p></div><div class="acts"><button class="btn" data-pc="open" data-id="' + r.id + '" aria-label="Open ' + esc(r.name) + '">Open</button></div></li>';
       }
       h += "</ul>";
     }
+    };
+    block("Recipes from people you follow", A.friends || [], 'Follow cooks from your <a href="/profile">profile</a> to see their recipes here first.');
+    block("Recipes from other cooks", A.others || [], "No recipes from other cooks yet.");
     el.innerHTML = h;
   },
+  applyGoal() {
+    const P = PC();
+    if (A.goalDone || !P || !A.profile) return;
+    A.goalDone = true;
+    const g = A.profile.default_goal;
+    if (!g || g === "none" || P.S.returning || P.S.goal !== "none") return;
+    P.S.goal = g;
+    P.syncControls();
+    P.render();
+  },
   label(u) {
+    if (A.profile && A.profile.display_name) return A.profile.display_name;
     const m = u.user_metadata || {};
     return m.full_name || m.name || (u.email || "").split("@")[0];
   },
@@ -117,7 +141,7 @@ const A = {
   },
   open(id) {
     const P = PC();
-    const r = A.list.find((x) => x.id === id) || (A.others || []).find((x) => x.id === id);
+    const r = A.list.find((x) => x.id === id) || (A.others || []).find((x) => x.id === id) || (A.friends || []).find((x) => x.id === id);
     if (!P || !r) return;
     const S = P.S;
     S.text = r.text;
@@ -165,7 +189,7 @@ const A = {
     const open = force !== undefined ? force : m.hidden;
     m.hidden = !open;
     b.setAttribute("aria-expanded", String(open));
-    if (open) m.querySelector("button").focus();
+    if (open) m.querySelector("a,button").focus();
   },
   setUser(u) {
     A.user = u;
@@ -186,7 +210,7 @@ const A = {
       nav.setAttribute("aria-haspopup", "true");
       nav.setAttribute("aria-expanded", "false");
       nav.setAttribute("aria-controls", "pcmenu");
-      m.innerHTML = '<p class="note">Signed in as ' + esc(u.email) + '</p><button class="btn btn-g" data-pc="logout">Log out</button>';
+      m.innerHTML = '<p class="note">Signed in as ' + esc(u.email) + '</p><a class="btn" href="/profile">Your profile</a><button class="btn btn-g" data-pc="logout">Log out</button>';
       sbtn.innerHTML = SAVE_IC + "Save recipe";
       A.refresh();
     } else {
@@ -196,6 +220,8 @@ const A = {
       if (m) m.hidden = true;
       sbtn.innerHTML = SAVE_IC + "Log in to save recipe";
       A.list = [];
+      A.profile = null;
+      A.goalDone = false;
       A.render();
     }
   },
