@@ -5,7 +5,7 @@ const lovableAuth = createLovableAuth();
 const $ = (s) => document.querySelector(s);
 const qs = new URLSearchParams(location.search);
 const next = qs.get("next");
-const home = next === "saved" ? "/#savedcard" : "/";
+const home = next === "saved" ? "/#savedcard" : next === "profile" ? "/profile" : "/";
 let mode = location.pathname === "/reset-password" ? "recover" : qs.get("mode") === "signup" ? "signup" : "login";
 
 const T = {
