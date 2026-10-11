@@ -14,6 +14,60 @@ export type Database = {
   }
   public: {
     Tables: {
+      follows: {
+        Row: {
+          created_at: string
+          followee_id: string
+          follower_id: string
+        }
+        Insert: {
+          created_at?: string
+          followee_id: string
+          follower_id?: string
+        }
+        Update: {
+          created_at?: string
+          followee_id?: string
+          follower_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_path: string
+          daily_calories: number | null
+          daily_fiber: number | null
+          daily_protein: number | null
+          default_goal: string
+          diets: string[]
+          display_name: string
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          avatar_path?: string
+          daily_calories?: number | null
+          daily_fiber?: number | null
+          daily_protein?: number | null
+          default_goal?: string
+          diets?: string[]
+          display_name?: string
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_path?: string
+          daily_calories?: number | null
+          daily_fiber?: number | null
+          daily_protein?: number | null
+          default_goal?: string
+          diets?: string[]
+          display_name?: string
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       saved_recipes: {
         Row: {
           author_name: string
