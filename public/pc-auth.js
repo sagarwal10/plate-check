@@ -31,6 +31,10 @@ const A = {
     A.names = {};
     for (const p of pr || []) if (p.display_name) A.names[p.id] = p.display_name;
     A.profile = (pr || []).find((p) => p.id === A.user.id) || null;
+    if (!A.profile) {
+      A.profile = { id: A.user.id, display_name: A.label(A.user), default_goal: "none" };
+      sb.from("profiles").insert({ id: A.user.id, display_name: A.profile.display_name });
+    }
     A.applyGoal();
     A.list = all.filter((r) => r.user_id === A.user.id);
     A.friends = all.filter((r) => fset.has(r.user_id));
