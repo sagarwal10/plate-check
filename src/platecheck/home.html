@@ -436,6 +436,7 @@ h+='<section class="card" aria-labelledby="ih"><h2 id="ih">Your ingredients</h2>
 $('#savehelp').textContent=S.saveMsg||'';
 renderSaved();persist()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=b.dataset.i,x=i!==undefined?last[+i]:null,raw=x?x.p.raw:null;if(a!=="save")S.saveMsg="";
+if(a==="show-plate"){const t=document.querySelector('#out section[aria-labelledby="nh"]')||$('#out');t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
 if(a==="nav-recipes"){e.preventDefault();const c=$('#savedcard');c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});c.focus({preventScroll:true});return}
 if(a==="saved-login"){e.preventDefault();flush();location.href="/login?next=saved";return}
 if(a==="nav-account"){e.preventDefault();if(window.PCAuth&&window.PCAuth.user){window.PCAuth.toggleMenu();return}flush();location.href="/login";return}
