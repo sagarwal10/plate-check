@@ -64,8 +64,8 @@ const A = {
         h +=
           '<li><div><strong>' + esc(r.name) + '</strong><p class="note">' + r.servings + " servings · " + cal + " · Saved " + esc(d) +
           '</p></div><div class="acts"><button class="btn" data-pc="open" data-id="' + r.id + '" aria-label="Open ' + esc(r.name) + '">Open</button>' +
-          '<button class="btn btn-g" data-pc="del" data-id="' + r.id + '" aria-label="' + (armed ? "Tap again to delete " : "Delete ") + esc(r.name) + '">' +
-          (armed ? "Tap again to delete" : "Delete") + "</button></div></li>";
+'<button class="btn btn-g' + (armed ? " btn-warn" : "") + '" data-pc="del" data-id="' + r.id + '" aria-label="' + (armed ? "Tap again to delete " : "Delete ") + esc(r.name) + '">' +
+          (armed ? "Tap again to delete " + esc(r.name) : "Delete") + "</button></div></li>";
       }
       h += "</ul>";
     }
