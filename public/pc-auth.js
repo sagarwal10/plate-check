@@ -257,7 +257,7 @@ document.addEventListener("keydown", (e) => {
 
 const style = document.createElement("style");
 style.textContent =
-  ".pcsaved{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}.pcsaved li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:var(--raise)}.pcsaved li>div:first-child{min-width:0;flex:1 1 200px;overflow-wrap:anywhere}.pcsaved .acts{margin:0}.pcsaved .btn-g{margin-top:0}.pcsub{font-family:Comfortaa,sans-serif;font-size:17px;margin:22px 0 4px}.pcmenu{display:grid;gap:6px}.pcmenu[hidden]{display:none}.pcname{max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}";
+  ".pcsaved{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}.pcsaved li{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--line);border-radius:18px;background:var(--raise)}.pcsaved li>div:first-child{min-width:0;flex:1 1 200px;overflow-wrap:anywhere}.pcsaved .acts{margin:0}.pcsaved .btn-g{margin-top:0}.pcsub{font-family:Comfortaa,sans-serif;font-size:17px;margin:22px 0 4px}.pcmenu{display:grid;gap:6px}.pcmenu[hidden]{display:none}.pcname{max-width:22ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#savedcard a{color:var(--acc);font-weight:600;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--acc) 35%,transparent);text-underline-offset:3px}#savedcard a:hover{text-decoration-color:currentColor}";
 document.head.appendChild(style);
 
 let cur = undefined;
