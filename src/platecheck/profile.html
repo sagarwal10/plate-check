@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Your profile | Plate Check</title>
+<meta name="description" content="Your Plate Check profile: name, photo, diet, health goal and daily targets.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Plate Check">
+<meta property="og:title" content="Your profile | Plate Check">
+<meta property="og:description" content="Your Plate Check profile: name, photo, diet, health goal and daily targets.">
+<meta property="og:url" content="https://pixel-perfect-align-90.lovable.app/profile">
+<meta property="og:image" content="https://pixel-perfect-align-90.lovable.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fresh vegetables at a market, with the words Plate Check">
+<meta name="twitter:card" content="summary_large_image">
 <script>try{var t=JSON.parse(localStorage.getItem("rn.theme")||'"dark"');document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -177,6 +191,7 @@ dialog#intro[open]{animation:introIn .45s cubic-bezier(.2,.7,.2,1)}
 @media (min-width:1024px){.layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}}
 @media (max-width:400px){.card{padding:18px}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+.sitefoot{font-size:14px;color:var(--t2);display:grid;gap:8px}.sitefoot.solo{max-width:760px;margin:28px auto 0;padding:20px 16px 32px;border-top:1px solid var(--line)}.sitefoot strong{color:var(--t1)}.sitefoot a{color:var(--acc);font-weight:600;text-underline-offset:3px;overflow-wrap:anywhere}.footnav{display:flex;flex-wrap:wrap;gap:4px 18px}.footnav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.footnav a:hover{text-decoration:underline}
 </style>
 <style>
 .pclogin{max-width:460px;margin:0 auto;padding:24px 16px 48px}
@@ -213,6 +228,10 @@ fieldset{border:0;padding:0;margin:0}legend{font-size:14px;font-weight:600;margi
   <div class="top"><a class="home" href="/">&larr; Back to Plate Check</a></div>
   <div id="root"><section class="card raised"><p class="note">Loading your profile.</p></section></div>
 </main>
+<footer class="sitefoot solo">
+  <nav class="footnav" aria-label="Plate Check pages"><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy policy</a><a href="/terms">Terms of use</a></nav>
+  <p><strong>Plate Check</strong> · Made by Shalabh A of the TECH36A collective · <a href="mailto:shalabh@tech36a.com">shalabh@tech36a.com</a></p>
+</footer>
 <script type="module" src="/pc-profile.js"></script>
 </body>
 </html>

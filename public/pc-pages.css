@@ -1,0 +1,50 @@
+/* Shared styles for Plate Check info pages. Colors and fonts copied from the app pages. */
+:root{--halo:rgba(255,248,236,1);--photo:url(hero.jpg);--ov:250,243,232;--page:#F5EDE0;--sf:#FFFAF2;--raise:#FFFFFF;--line:#E7D8C4;--ib:#9A8670;--t1:#2B1B12;--t2:#6A5444;--pr:#F08D33;--cta:#F5C34D;--acc:#A8460F;--ac:#C2620C;--fc:#9A4F0A;--wn:#B45309;--herb:#3F7D4E;--tom:#C8481A;--tt:#8B5FC5;--shadow:0 1px 2px rgba(60,35,15,.06),0 12px 32px -12px rgba(60,35,15,.18);--bg:var(--page);--wash:radial-gradient(52rem 38rem at -6% -4%,rgba(232,110,46,.30),transparent 62%),radial-gradient(46rem 34rem at 104% 6%,rgba(245,200,70,.42),transparent 62%),radial-gradient(48rem 40rem at 96% 68%,rgba(220,70,50,.20),transparent 62%),radial-gradient(52rem 42rem at 0% 88%,rgba(98,160,60,.28),transparent 62%),radial-gradient(40rem 32rem at 52% 42%,rgba(150,100,200,.10),transparent 62%),linear-gradient(160deg,#FBF1E2,#F6EEDC 45%,#F1F2DF)}
+:root[data-theme=dark]{--gt:16%;--halo:rgba(8,14,28,.9);--stp:7%;--ov:13,22,40;--page:#0D1628;--sf:#132038;--raise:#1A2A47;--line:#2B3D60;--ib:#7286AD;--t1:#F4EFE6;--t2:#BAC6DB;--acc:#F5A35A;--ac:#F08D33;--fc:#F5A35A;--wn:#F0B429;--herb:#7CC08D;--tom:#F07A4A;--tt:#B79BE6;--shadow:0 1px 2px rgba(0,0,0,.3),0 16px 36px -14px rgba(0,0,0,.6);--wash:radial-gradient(52rem 38rem at -6% -4%,rgba(232,110,46,.28),transparent 62%),radial-gradient(46rem 34rem at 104% 6%,rgba(245,195,77,.20),transparent 62%),radial-gradient(48rem 40rem at 96% 68%,rgba(225,70,55,.22),transparent 62%),radial-gradient(52rem 42rem at 0% 88%,rgba(90,175,95,.24),transparent 62%),radial-gradient(40rem 32rem at 52% 42%,rgba(150,110,235,.16),transparent 62%),linear-gradient(160deg,#0D1628,#0F1A2E 45%,#0C1A26)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--gt:16%;--halo:rgba(8,14,28,.9);--stp:7%;--ov:13,22,40;--page:#0D1628;--sf:#132038;--raise:#1A2A47;--line:#2B3D60;--ib:#7286AD;--t1:#F4EFE6;--t2:#BAC6DB;--acc:#F5A35A;--ac:#F08D33;--fc:#F5A35A;--wn:#F0B429;--herb:#7CC08D;--tom:#F07A4A;--tt:#B79BE6;--shadow:0 1px 2px rgba(0,0,0,.3),0 16px 36px -14px rgba(0,0,0,.6);--wash:radial-gradient(52rem 38rem at -6% -4%,rgba(232,110,46,.28),transparent 62%),radial-gradient(46rem 34rem at 104% 6%,rgba(245,195,77,.20),transparent 62%),radial-gradient(48rem 40rem at 96% 68%,rgba(225,70,55,.22),transparent 62%),radial-gradient(52rem 42rem at 0% 88%,rgba(90,175,95,.24),transparent 62%),radial-gradient(40rem 32rem at 52% 42%,rgba(150,110,235,.16),transparent 62%),linear-gradient(160deg,#0D1628,#0F1A2E 45%,#0C1A26)}}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px);background:var(--page)}
+body{margin:0;font-family:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;background:transparent;color:var(--t1);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:var(--wash);pointer-events:none}
+h1,h2,.tag,.kcal{font-family:'Comfortaa','Figtree',system-ui,sans-serif}
+p{margin:0}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:24px;padding:24px;margin-top:18px}
+.card.raised{background:var(--raise);box-shadow:var(--shadow);border-color:transparent}
+:focus-visible{outline:2px solid var(--fc);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:9999px;border:1.5px solid var(--ac);background:transparent;color:var(--acc);cursor:pointer;font-weight:600;transition:background .15s,transform .15s}
+.btn:hover:not(:disabled){background:color-mix(in srgb,var(--pr) 12%,transparent)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn-p{background:linear-gradient(135deg,var(--pr),var(--cta));border-color:transparent;color:#2B1B12 !important;box-shadow:0 8px 20px -8px color-mix(in srgb,var(--pr) 70%,transparent);padding:8px 22px}
+.btn-p:hover:not(:disabled){background:linear-gradient(135deg,#F5A35A,#F8D06A)}
+/* Plate Check info pages (about, contact, privacy, terms) */
+.pcdoc{max-width:760px;margin:0 auto;padding:24px 16px 8px}
+.pcdoc .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pcdoc .home{color:var(--t1);font-weight:600;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.pcdoc .home:hover{text-decoration:underline}
+.pcdoc h1{font-size:clamp(28px,5vw,40px);margin:0 0 6px;line-height:1.15}
+.pcdoc h2{font-size:20px;margin:28px 0 8px}
+.pcdoc h3{font-size:16px;margin:18px 0 6px}
+.pcdoc p,.pcdoc li{color:var(--t1);font-size:16px}
+.pcdoc p+p{margin-top:10px}
+.pcdoc ul{margin:8px 0 0;padding-left:22px}
+.pcdoc li+li{margin-top:6px}
+.pcdoc .lede{color:var(--t2);font-size:17px}
+.pcdoc .meta{color:var(--t2);font-size:14px;margin-top:4px}
+.pcdoc .draft{margin:0 0 18px;padding:12px 16px;border-radius:14px;font-weight:600;font-size:14.5px;background:color-mix(in srgb,var(--cta) 22%,var(--raise));border:1.5px solid color-mix(in srgb,var(--wn) 55%,transparent);color:var(--t1)}
+.pcdoc a:not(.btn):not(.home){color:var(--acc);font-weight:600;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--acc) 35%,transparent);text-underline-offset:3px;overflow-wrap:anywhere}
+.pcdoc a:not(.btn):not(.home):hover{text-decoration-color:currentColor}
+.pcdoc .fill{background:color-mix(in srgb,var(--cta) 26%,transparent);border-radius:6px;padding:0 4px}
+.pcdoc .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pcdoc a.btn{text-decoration:none}
+.pcdoc ul+p{margin-top:12px}
+.pcdoc .mailbox{margin-top:14px;padding:16px 18px;border-radius:18px;background:var(--sf);border:1px solid var(--line);font-size:18px;font-weight:600}
+/* Site footer, shared by every page */
+.sitefoot{font-size:14px;color:var(--t2);display:grid;gap:8px}
+.sitefoot.solo{max-width:760px;margin:28px auto 0;padding:20px 16px 32px;border-top:1px solid var(--line)}
+.sitefoot strong{color:var(--t1)}
+.sitefoot a{color:var(--acc);font-weight:600;text-underline-offset:3px;overflow-wrap:anywhere}
+.footnav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.footnav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.footnav a:hover{text-decoration:underline}
+.footnav a[aria-current=page]{color:var(--t1);text-decoration:underline}

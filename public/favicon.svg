@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Plate Check</title>
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F08D33"/>
+      <stop offset="1" stop-color="#F5C34D"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#rim)"/>
+  <circle cx="32" cy="32" r="21" fill="#FFFAF2"/>
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#E7D8C4" stroke-width="1.5"/>
+  <path d="M22 33 l7 7 l14 -15" fill="none" stroke="#3F7D4E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
