@@ -33,6 +33,7 @@ function show() {
   $("#pw").setAttribute("autocomplete", mode === "login" ? "current-password" : "new-password");
   $("#pwlabel").textContent = mode === "recover" ? "New password" : "Password";
   $("#pwhint").hidden = mode === "login";
+  $("#consent").hidden = mode === "forgot" || mode === "recover";
   $("#msg").textContent = "";
   setErr("emailerr", "");
   setErr("pwerr", "");

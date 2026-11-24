@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Fresh vegetables at a market, with the words Plate Check">
 <meta name="twitter:card" content="summary_large_image">
 <script>try{var t=JSON.parse(localStorage.getItem("rn.theme")||'"dark"');document.documentElement.setAttribute("data-theme",t==="light"?"light":"dark")}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root{--halo:rgba(255,248,236,1);--photo:url(hero.jpg);--ov:250,243,232;--page:#F5EDE0;--sf:#FFFAF2;--raise:#FFFFFF;--line:#E7D8C4;--ib:#9A8670;--t1:#2B1B12;--t2:#6A5444;--pr:#F08D33;--cta:#F5C34D;--acc:#A8460F;--ac:#C2620C;--fc:#9A4F0A;--wn:#B45309;--herb:#3F7D4E;--tom:#C8481A;--tt:#8B5FC5;--shadow:0 1px 2px rgba(60,35,15,.06),0 12px 32px -12px rgba(60,35,15,.18);--bg:var(--page);--wash:radial-gradient(52rem 38rem at -6% -4%,rgba(232,110,46,.30),transparent 62%),radial-gradient(46rem 34rem at 104% 6%,rgba(245,200,70,.42),transparent 62%),radial-gradient(48rem 40rem at 96% 68%,rgba(220,70,50,.20),transparent 62%),radial-gradient(52rem 42rem at 0% 88%,rgba(98,160,60,.28),transparent 62%),radial-gradient(40rem 32rem at 52% 42%,rgba(150,100,200,.10),transparent 62%),linear-gradient(160deg,#FBF1E2,#F6EEDC 45%,#F1F2DF)}
 :root[data-theme=dark]{--gt:16%;--halo:rgba(8,14,28,.9);--stp:7%;--ov:13,22,40;--page:#0D1628;--sf:#132038;--raise:#1A2A47;--line:#2B3D60;--ib:#7286AD;--t1:#F4EFE6;--t2:#BAC6DB;--acc:#F5A35A;--ac:#F08D33;--fc:#F5A35A;--wn:#F0B429;--herb:#7CC08D;--tom:#F07A4A;--tt:#B79BE6;--shadow:0 1px 2px rgba(0,0,0,.3),0 16px 36px -14px rgba(0,0,0,.6);--wash:radial-gradient(52rem 38rem at -6% -4%,rgba(232,110,46,.28),transparent 62%),radial-gradient(46rem 34rem at 104% 6%,rgba(245,195,77,.20),transparent 62%),radial-gradient(48rem 40rem at 96% 68%,rgba(225,70,55,.22),transparent 62%),radial-gradient(52rem 42rem at 0% 88%,rgba(90,175,95,.24),transparent 62%),radial-gradient(40rem 32rem at 52% 42%,rgba(150,110,235,.16),transparent 62%),linear-gradient(160deg,#0D1628,#0F1A2E 45%,#0C1A26)}
@@ -192,6 +192,7 @@ dialog#intro[open]{animation:introIn .45s cubic-bezier(.2,.7,.2,1)}
 @media (max-width:400px){.card{padding:18px}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
 .sitefoot{font-size:14px;color:var(--t2);display:grid;gap:8px}.sitefoot.solo{max-width:760px;margin:28px auto 0;padding:20px 16px 32px;border-top:1px solid var(--line)}.sitefoot strong{color:var(--t1)}.sitefoot a{color:var(--acc);font-weight:600;text-underline-offset:3px;overflow-wrap:anywhere}.footnav{display:flex;flex-wrap:wrap;gap:4px 18px}.footnav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.footnav a:hover{text-decoration:underline}
+#consent a{color:var(--acc);font-weight:600;text-underline-offset:3px}
 </style>
 <style>
 .pclogin{max-width:460px;margin:0 auto;padding:24px 16px 48px}
@@ -223,6 +224,7 @@ dialog#intro[open]{animation:introIn .45s cubic-bezier(.2,.7,.2,1)}
     <button class="link" type="button" id="forgot">Forgot your password?</button>
     <p class="note or">or</p>
     <div class="acts" style="margin-top:6px"><button class="btn" type="button" id="google"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.945 11a9 9 0 1 1 -3.284 -5.997l-2.655 2.392a5.5 5.5 0 1 0 2.119 6.605h-4.125v-3h7.945z"/></svg>Continue with Google</button><p class="err" id="googleerr" aria-live="polite"></p></div>
+    <p class="note" id="consent" style="margin-top:14px">By creating an account or continuing with Google, you agree to our <a href="/privacy">Privacy policy</a> and <a href="/terms">Terms of use</a>. Your profile and saved recipes are visible to other signed-in cooks.</p>
     <div style="margin-top:10px"><button class="link" type="button" id="alt">New here? Create an account</button></div>
   </section>
 </main>

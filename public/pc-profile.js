@@ -55,7 +55,7 @@ function renderMine() {
   const diet = DIETS.map(([v, l]) => '<label><input type="checkbox" class="vh" name="diet" value="' + v + '"' + ((p.diets || []).includes(v) ? " checked" : "") + ">" + CHECK + l + "</label>").join("");
   const num = (id, label, val, hint) => '<div><label class="l" for="' + id + '" style="all:unset;display:block;font-size:14px;font-weight:600;margin-bottom:6px">' + label + '</label><input type="number" inputmode="numeric" id="' + id + '" value="' + (val ?? "") + '" placeholder="' + hint + '"></div>';
   root.innerHTML =
-    '<section class="card raised" aria-labelledby="ph"><h1 id="ph">Your profile</h1><p class="note" style="margin-top:6px">Other signed-in cooks can see your name, photo and diet.</p>' +
+    '<section class="card raised" aria-labelledby="ph"><h1 id="ph">Your profile</h1><p class="note" style="margin-top:6px">Other signed-in cooks can see your name, photo, diet, health goal, daily targets and who you follow. See our <a href="/privacy">privacy policy</a>.</p>' +
     '<form id="pform" novalidate>' +
     '<div class="row pcp-head">' + avatar(p) + '<div><input type="file" id="photo" accept="image/*" class="vh"><label for="photo" class="btn" style="border-color:var(--ac);color:var(--acc)">Upload photo</label><p class="err" id="photoerr" aria-live="polite"></p></div></div>' +
     '<div class="row"><span class="l" id="nl">Your name</span><input type="text" id="dname" aria-labelledby="nl" maxlength="60" value="' + esc(p.display_name) + '"><p class="err" id="nameerr" aria-live="polite"></p></div>' +

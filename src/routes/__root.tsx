@@ -44,7 +44,7 @@ function NotFoundComponent() {
       <script dangerouslySetInnerHTML={{ __html: PC_THEME_SCRIPT }} />
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Figtree:wght@400;500;600;700&display=swap"
+        href="/fonts/fonts.css"
       />
       <main>
         <div className="card">

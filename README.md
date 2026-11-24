@@ -66,3 +66,31 @@ You need [Node.js](https://nodejs.org) (a recent version) and either [Bun](https
 ## License
 
 MIT. See [LICENSE](LICENSE). To report a security problem, see [SECURITY.md](SECURITY.md).
+
+## Handling privacy requests (for the site owner)
+
+The privacy policy promises to answer data requests by email within 30 days. The site has no buttons for these yet, so here's how to do them by hand in your Lovable Cloud (Supabase) dashboard. First, find the person's **user ID**: look up their email in the list of users.
+
+**"Send me a copy of my data"**
+1. From the users list: their email, sign-up date and last sign-in.
+2. From the `profiles` table: the row whose `id` is their user ID.
+3. From the `saved_recipes` table: every row whose `user_id` is their user ID.
+4. From the `follows` table: every row whose `follower_id` is their user ID.
+5. Export those rows as CSV files and email them to the person, from and to the address they signed up with.
+
+**"Delete my account"**
+
+Deleting the user only removes their profile automatically. Remove everything else too, in this order:
+1. In storage, open the `avatars` bucket and delete the folder named with their user ID (their photo).
+2. In the SQL editor, run this, replacing `USER_ID` with their user ID:
+
+   ```sql
+   delete from public.saved_recipes where user_id = 'USER_ID';
+   delete from public.follows where follower_id = 'USER_ID' or followee_id = 'USER_ID';
+   ```
+3. Delete the user from the users list. This also deletes their profile.
+4. Reply to confirm it's done.
+
+**"Remove my photo"**: delete their folder in the `avatars` bucket, then clear `avatar_path` on their row in `profiles`.
+
+**Telling people about big policy changes**: export the users list and email everyone at the address they signed up with.
