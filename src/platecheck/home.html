@@ -181,6 +181,7 @@ dialog#intro[open]{animation:introIn .45s cubic-bezier(.2,.7,.2,1)}
 @media (min-width:1024px){.layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}}
 @media (max-width:400px){.card{padding:18px}}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+.sitefoot{margin:28px 0 8px;padding:20px 4px 0;border-top:1px solid var(--line);font-size:14px;color:var(--t2);display:grid;gap:8px}.sitefoot strong{color:var(--t1)}.sitefoot a{color:var(--acc);font-weight:600;text-underline-offset:3px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -209,6 +210,7 @@ dialog#intro[open]{animation:introIn .45s cubic-bezier(.2,.7,.2,1)}
         <fieldset><legend>Servings</legend><div class="seg" id="serv"></div></fieldset>
         <fieldset><legend>Health goal (optional)</legend><div class="seg" id="goal"></div></fieldset>
         <div class="acts" style="margin-top:16px"><button class="btn btn-p" data-a="save" id="savebtn" data-page="login"><svg class="ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 4h10l4 4v10a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2"/><circle cx="12" cy="14" r="2"/><path d="M14 4l0 4l-6 0l0 -4"/></svg>Log in to save recipe</button><span id="savehelp" class="hint" aria-live="polite"></span></div>
+        <p class="hint" id="sharenote" style="margin-top:8px">Saved recipes are visible to other signed-in cooks.</p>
       </section>
       <section class="card slim" id="datacard" aria-labelledby="dh"></section>
     </div>
@@ -217,6 +219,11 @@ dialog#intro[open]{animation:introIn .45s cubic-bezier(.2,.7,.2,1)}
       <section class="card" id="savedcard" aria-labelledby="sh" tabindex="-1"></section>
     </div>
   </div>
+  <footer class="sitefoot">
+    <p><strong>Plate Check</strong> · Calories and nutrients for any recipe.</p>
+    <p>Made by Shalabh A of the TECH36A collective. Contact: <a href="mailto:shalabh@tech36a.com">shalabh@tech36a.com</a></p>
+    <p><strong>Privacy:</strong> You can check recipes without an account, and they stay on your device. If you sign up, we store your email, your profile and the recipes you save. Other signed-in cooks can see your saved recipes and your profile, including your name, photo, diet, health goal and daily targets.</p>
+  </footer>
 </div>
 <!-- Ingredient data loads from foods.csv (fetched by the script below). -->
 <dialog id="intro" aria-labelledby="introh" aria-describedby="introbody">
